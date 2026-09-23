@@ -1,0 +1,8 @@
+#!/bin/bash
+original=$PWD
+cd "$1"
+echo Hi There!!
+rm *.tmp
+echo "All .tmp files have been removed from $1"
+cd "$original"
+
