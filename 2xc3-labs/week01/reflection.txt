@@ -1,14 +1,14 @@
-write a short reflection on your experience so far in the course.
+Write a short reflection on your experience so far in the course.
 What are the top 3 things you’ve learned? 
 What are you excited to learn more about? 
 What are you worried about in the course?
 
 Response:
-I really enjoy the SFWRENG 2XC3 course and have been interested in it since I first read the course outline. One reason is for that is learning how to use Linux. I have always been excited seeing people use Linux as well as the prospect of coding using CLI (textual interface gives off hacker vibes). I am also excited to learn how to use GitHub, and using it as a portfolio tool for my projects. Having some prior experience with C language, I more relief than excitement; I already feel a bit exhausted with my course load, but with C, I look forward to working on the 2XC3 projects. 
+I really enjoy the SFWRENG 2XC3 course and have been interested in it since I first read the course outline. One reason for that is learning how to use Linux. I have always been excited to see people use Linux, as well as the prospect of coding using CLI (textual interface gives off hacker vibes). I am also excited to learn how to use GitHub and use it as a portfolio tool for my projects. Having some prior experience with the C language, I feel more relief than excitement; I already feel a bit exhausted with my course load, but with C, I look forward to working on the 2XC3 projects. 
 
-The top 3 things I have learned so far in this course are the relaxed deadlines for deliverables, learning how GitHub is connected to the local repositories on our devices, and using vim. Learning about GitHub and vim has answered some questions I have had about coding in CLI and publishing programs and now the ideas seem simpler to understand.
+The top 3 things I have learned so far in this course are the relaxed deadlines for deliverables, how GitHub connects to the local repositories on our devices, and how to use vim. Learning about GitHub and vim has answered some questions I have had about coding in CLI and publishing programs, and now the ideas seem simpler to understand.
 
-However, what I'm worried about in the course (besides grades) is the unforgiving nature of Linux. I don't want to lose any of my work due to pressing any wrong keys. 
+However, what I'm worried about in the course (besides grades) is the unforgiving nature of Linux. I don't want to lose any of my work due to pressing the wrong keys. 
 Nevertheless, I am enjoying the course and look forward to the rest of the term.
 
 
