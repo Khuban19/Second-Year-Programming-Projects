@@ -1,8 +1,8 @@
 #!/bin/bash
+
 original=$PWD
 cd "$1"
-echo Hi There!!
+echo Hi There!! This program deletes all *tmp files from the specificed directory
 rm *.tmp
 echo "All .tmp files have been removed from $1"
 cd "$original"
-
