@@ -1,8 +1,12 @@
+/*Khuban Fatima, 400651458, fatimk9, 27 September, 2026
+
+This file created as part of Assignment 1 for SFWRENG 2XC3 is designed to greet users based on the flag and the arguments they provide. -w flag indicates "World" while -n indicates "Name" where "Name" can only have speicfic cominations like "First_Name", "First_Name Last_Name" or "Title First_Name Last_Name". The user can enter flag --help for more information*/
+
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
 
-int main(int argc, char *argv[])
+int main(int argc, char *argv[]) //
 { //[argv[0] or argc=1 is null], [argv[1] or argc=2 is the tag], [argv[2] or argc=3 is the title or the first name, argv[3] or argc=4 is the first anem or last name] and [argv[4] or argc=5 is the last name]
 	char *titles[]={"Mr.", "Mrs.", "Ms.", "Miss", "Dr.", "Prof.", "Rev.", "Lt.Gen.", "Maj.", "Gen.", "CEO", "MD.", "ED.", "Dir.", "P.Eng.", "Engg.", "King", "Queen", "Duke", "Duchess", "Earl", "Count", "Countess", "Baron", "Baroness" };  //list of acceptible titles
 	char *error="\033[1;31mUsage: gr [-w] [-n <first>] [-n <first> <last>] [-n <title> <first> <last>]\n Try 'gr --help' for more information"; //general error statement for all types of errors (printed in red)
