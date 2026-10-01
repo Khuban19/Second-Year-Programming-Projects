@@ -10,6 +10,8 @@ int main(int argc, char *argv[]) //
 { //[argv[0] or argc=1 is null], [argv[1] or argc=2 is the tag], [argv[2] or argc=3 is the title or the first name, argv[3] or argc=4 is the first anem or last name] and [argv[4] or argc=5 is the last name]
 	char *titles[]={"Mr.", "Mrs.", "Ms.", "Miss", "Dr.", "Prof.", "Rev.", "Lt.Gen.", "Maj.", "Gen.", "CEO", "MD.", "ED.", "Dir.", "P.Eng.", "Engg.", "King", "Queen", "Duke", "Duchess", "Earl", "Count", "Countess", "Baron", "Baroness" };  //list of acceptible titles
 	char *error="\033[1;31mUsage: gr [-w] [-n <first>] [-n <first> <last>] [-n <title> <first> <last>]\n Try 'gr --help' for more information"; //general error statement for all types of errors (printed in red)
+	char *help_st="Usage: gr [flag] [name (if applicable)]\nA simple program to say hello. It prints a default greeting or greets a specific name based on the flags you provide.\nOptions:\n [-w]\t\tPrint a standard \"Hello, World!\" greeting.\n [-n <first name>]\n\t or\n [-n <first name> <last name>]\n\t or\n [-n <title> <first name> <last name>]\n\t\tGreet the specified NAME (e.g., gr -n Alice prints \"Hello Alice.\").\n [--help]\tDisplay this help menu and exit.\nExamples:\n  gr -w\t\t\t\tOutputs: Hello World!\n  gr -n Alice Wayne\t\tOutputs: Hello Alice.\n  gr -n Dr. Alice Wayne\t\tOutputs: Hello Dr. Wayne.\n";
+	
 	if (argc < 2) //prints error if there is no flag or argument.
 	{
 		printf("%s\n", error);
@@ -17,7 +19,7 @@ int main(int argc, char *argv[]) //
 	}
 	else if (strcmp(argv[1], "--help") == 0) //prints help when user gives flag --help
 	{
-		printf("Usage: gr [flag] [name (if applicable)]\nA simple program to say hello. It prints a default greeting or greets a specific name based on the flags you provide.\nOptions:\n [-w]\t\tPrint a standard \"Hello, World!\" greeting.\n [-n <first name>]\n\t or\n [-n <first name> <last name>]\n\t or\n [-n <title> <first name> <last name>]\n\t\tGreet the specified NAME (e.g., gr -n Alice prints \"Hello Alice.\").\n [--help]\tDisplay this help menu and exit.\nExamples:\n  gr -w\t\t\t\tOutputs: Hello World!\n  gr -n Alice Wayne\t\tOutputs: Hello Alice.\n  gr -n Dr. Alice Wayne\t\tOutputs: Hello Dr. Wayne.\n");
+		printf(help_st);
 		return EXIT_SUCCESS;
 	}
 	else if (strcmp(argv[1], "-w") == 0) //prints "Hello World!" when flag is -w, but prints error statement if user gives additional arguments after the -w flag
