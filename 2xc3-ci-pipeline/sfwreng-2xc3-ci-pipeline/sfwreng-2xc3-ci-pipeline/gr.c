@@ -11,15 +11,16 @@ int main(int argc, char *argv[]) //
 	char *titles[]={"Mr.", "Mrs.", "Ms.", "Miss", "Dr.", "Prof.", "Rev.", "Lt.Gen.", "Maj.", "Gen.", "CEO", "MD.", "ED.", "Dir.", "P.Eng.", "Engg.", "King", "Queen", "Duke", "Duchess", "Earl", "Count", "Countess", "Baron", "Baroness" };  //list of acceptible titles
 	char *error="\033[1;31mUsage: gr [-w] [-n <first>] [-n <first> <last>] [-n <title> <first> <last>]\n Try 'gr --help' for more information"; //general error statement for all types of errors (printed in red)
 	char *help_st="Usage: gr [flag] [name (if applicable)]\nA simple program to say hello. It prints a default greeting or greets a specific name based on the flags you provide.\nOptions:\n [-w]\t\tPrint a standard \"Hello, World!\" greeting.\n [-n <first name>]\n\t or\n [-n <first name> <last name>]\n\t or\n [-n <title> <first name> <last name>]\n\t\tGreet the specified NAME (e.g., gr -n Alice prints \"Hello Alice.\").\n [--help]\tDisplay this help menu and exit.\nExamples:\n  gr -w\t\t\t\tOutputs: Hello World!\n  gr -n Alice Wayne\t\tOutputs: Hello Alice.\n  gr -n Dr. Alice Wayne\t\tOutputs: Hello Dr. Wayne.\n";
-	
+	int count = 0;
+
 	if (argc < 2) //prints error if there is no flag or argument.
 	{
 		printf("%s\n", error);
 		return EXIT_FAILURE;
 	}
-	else if (strcmp(argv[1], "--help") == 0) //prints help when user gives flag --help
+	else if (strcmp(argv[1], "--help") == 0) //prints help statement when user gives flag --help
 	{
-		printf(help_st);
+		printf("%s\n", help_st);
 		return EXIT_SUCCESS;
 	}
 	else if (strcmp(argv[1], "-w") == 0) //prints "Hello World!" when flag is -w, but prints error statement if user gives additional arguments after the -w flag
@@ -62,8 +63,13 @@ int main(int argc, char *argv[]) //
 			{
 				if (strcmp(argv[2], titles[i]) == 0) //checks if argument given matches any string in the 'title' array
 				{
+					count++;
 					printf("Hello %s %s.\n", argv[2], argv[4]); //prints title and last name if match found
 				}
+			}
+			if (count==0)
+			{
+				printf("%s\n", error);
 			}
 		}
 		else //gives error statement in any other case with flag -n, for eg. if middle names given etc.
