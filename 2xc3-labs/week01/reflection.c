@@ -2,10 +2,16 @@
 #include<stdlib.h>
 #include<unistd.h>
 #include<string.h>
+
+/*This program is made by Khuban Fatima, fatimk9 for Lab Week 1 of SFWRENG 2XC3. It is used to display the creator's student information and answers to some reflection questions related to the SFWRENG 2XC3 Course.*/
+
+
 void print_del(char *word, double delay_time);
 void q_and_a(char *question, char *answer);
+
+/*It is used to display student information (both without functions and with functions) as well as some reflection questions and answers to them.*/
 void main()
-{
+{	//student information without functions
     puts("\x1b[35mStudent Information Line-by-Line without Functions"); //prints in magenta color
     printf("\x1b[mName:\t\t\tKhuban Fatima\n"); //prints in default color
     sleep(1); //delays output for 2 seconds
@@ -16,14 +22,15 @@ void main()
     printf("Course:\t\t\tSFWRENG 2XC3\n");
     fflush(stdout);
 
-    sleep(2);
-
+    sleep(2); 
+	//student information with functions
     puts("\n\t\x1b[35m\"\x1b[36mStudent Information using Functions\x1b[35m\"");
     printf("\x1b[35m|-----------------------------------------------|\n");
     char *name= "Khuban Fatima";
     char *std_num="400651458";
     char *course="SFWRENG 2XC3";
-    print_del("| \x1b[mName:\t\t\t\t",1.5);
+
+    print_del("| \x1b[mName:\t\t\t\t",1.5); //prints with delay/sleep
     print_del(name, 1);
     printf("\t\x1b[35m|\n");
     print_del("| \x1b[mStudent Number:\t\t", 1.5);

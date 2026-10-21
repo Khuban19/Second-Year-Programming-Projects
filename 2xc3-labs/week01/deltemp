@@ -1,8 +1,10 @@
 #!/bin/bash
 
-original=$PWD
-cd "$1"
+# This program is made by Khuban Fatima for Lab Week 1 of SFWRENG 2XC3. This program is used o delete all tmp files from the directory/path specified by the user. It then returns to the original directory after deleting all the tmp files
+
+original=$PWD  # saves the path of the working directory to original
+cd "$1" # changes current directory to 1st argument
 echo Hi There!! This program deletes all *tmp files from the specificed directory
-rm *.tmp
+rm *.tmp # removes all files with.tmp extension
 echo "All .tmp files have been removed from $1"
-cd "$original"
+cd "$original" # returns to initial directory
