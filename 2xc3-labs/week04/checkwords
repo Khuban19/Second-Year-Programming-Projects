@@ -1,0 +1,8 @@
+#!/bin/bash
+
+#This program is used to count words in a dictionary and then count how many words have a length between two numbers
+# Made by Khuban Fatima, fatimk9, 400651458, for Lab Week 03, of SFWRENG 2XC3. 
+
+echo "There are $(cat "$1" | wc -l) words in $1"
+
+echo "There are $(grep -P -c "^.{${2},${3}}$" "$1") words between $2 and $3 characters long"
