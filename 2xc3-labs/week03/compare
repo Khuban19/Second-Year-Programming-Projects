@@ -1,0 +1,22 @@
+#!/bin/bash
+#
+# this program uses a single if statement to compare two arguments and echo the 'smaller' of the two (i.e., the one that comes first
+#in lexicographical order) if they are different.
+#If the two arguments are the same or if the script did not receive two arguments, send an error message to stderr and exit with a code of 1
+# Made by Khuban Fatima, fatimk9, 400651458, for Lab Week 03, of SFWRENG 2XC3. 
+#
+
+if [[ $# -ne 2 ]] #Check if provided arguments are not equal to 2
+then
+    echo "Usage: compare string1 string2" >&2 #redirect to stderr
+    exit 1 #return failure
+elif [[ "$1" = "$2" ]] #check if both arguments are equal
+then
+    echo "Error: arguments must be different" >&2 #redirect error to stderr
+    exit 1 #return failure
+elif [[ "$1" < "$2" ]] 
+then
+    echo "$1" # displays smaller argument
+else
+    echo "$2"
+fi 

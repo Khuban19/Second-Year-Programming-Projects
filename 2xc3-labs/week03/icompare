@@ -1,0 +1,21 @@
+#!/bin/bash
+# 
+# this program uses a single if statement to compare two integers and echo the smaller of two different integers.
+#If the two arguments are the same or if the script did not receive two arguments, send an error message to stderr and exit with a code of 1
+# Made by Khuban Fatima, fatimk9, 400651458, for Lab Week 03, of SFWRENG 2XC3. 
+#
+
+if [[ $# -ne 2 ]] #Check if provided arguments are not equal to 2
+then
+    echo "Usage: icompare integer1 integer2" >&2 #redirect to stderr
+    exit 1
+elif [[ "$1" -eq "$2" ]] #if both arguments are equal
+then
+    echo "Error: arguments must be different" >&2 #redirect to stderr
+    exit 1
+elif [[ "$1" -lt "$2" ]] #if argument1 is > argument 2 print argument 1, else argument 2
+then
+    echo "$1"
+else
+    echo "$2"
+fi
