@@ -1,8 +1,32 @@
 #!/bin/bash
 
 #This program is used to count words in a dictionary and then count how many words have a length between two numbers
+#Usage: ./checkwords dict.txt minimum-length maximum-length
 # Made by Khuban Fatima, fatimk9, 400651458, for Lab Week 03, of SFWRENG 2XC3. 
 
-echo "There are $(cat "$1" | wc -l) words in $1"
+if [[ $# -ne 3 ]]; # Require 3 arguments.
+then
+    echo "Usage: $0 dictionary-file minimum-length maximum-length" >&2 #redirects to stderr
+    exit 2 # return exit failure.
+fi
 
-echo "There are $(grep -P -c "^.{${2},${3}}$" "$1") words between $2 and $3 characters long"
+
+if [[ ! -f "$1" ]]; #argument 1 has to be an existing file.
+then
+    echo "Error: file not found: $1" >&2 #redirects to sstderr
+    exit 2 
+fi
+
+
+if [[ ! "$2" =~ ^[0-9]+$ || ! "$3" =~ ^[0-9]+$ ]]; # Accept only postive whole numbers for the minimum and maximum lengths.
+then
+    echo "Error: minimum and maximum lengths must be non-negative integers" >&2
+    exit 2
+fi
+
+
+echo "There are $(wc -l < "$1") words in $1" # Count lines in the dictionary; assuming one word per line.
+
+# grep -P compares lengths from $2 to $3.
+# -c prints the number of matching lines; ^ and $ require a whole-line match.
+echo "There are $(grep -P -c "^.{$2,$3}$" "$1") words between $2 and $3 characters long"
