@@ -1,0 +1,20 @@
+
+# This document contains some commands given to linux/wsl command prompt to execute splt.c and wstat.c with all txt files in gutenberg/spanish direcotry from the 2XC3-data repository. It splits lines in the files so that each word is printed/read in a newline and calculates the average lenth of each word, or with some modifications accroding to the given questions.
+#
+# Made by Khuban Fatima, 400651458, fatimk9, SFWRENG 2XC3 Course, Lab Week 3 
+
+# Q1. Output the average word length for a single Spanish document.
+Answer:     cat ~/2XC3-data/gutenberg/spanish/nazarin.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | wc | ~/sfwreng-2xc3-labs-khuban19/week03/wstat
+
+# Q2. Output the average word length for all the Spanish documents
+Answer:     cat ~/2XC3-data/gutenberg/spanish/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | wc | ~/sfwreng-2xc3-labs-khuban19/week03/wstat
+
+
+# Q3. Output average word length for the first 100 words in all the Spanish documents
+Answer:     cat ~/2XC3-data/gutenberg/spanish/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | head -n 100 | wc | ~/sfwreng-2xc3-labs-khuban19/week03/wstat
+
+# Q4. Output average word length for the last 100 words in all the Spanish documents
+Answer:     cat ~/2XC3-data/gutenberg/spanish/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | tail -n 100 | wc | ~/sfwreng-2xc3-labs-khuban19/week03/wstat
+
+# Q5. Output the average word length for all unique words in the Spanish documents
+Answer:     cat ~/2XC3-data/gutenberg/spanish/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u | wc | ~/sfwreng-2xc3-labs-khuban19/week03/wstat
