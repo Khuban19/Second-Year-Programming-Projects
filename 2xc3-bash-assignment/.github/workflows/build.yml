@@ -5,39 +5,17 @@ on:
     branches: [ "main" ]			
 
 jobs:
-  build:						
+  test:						
     runs-on: ubuntu-latest			
     steps:
       - uses: actions/checkout@v5
 
-      - name: build tn		
-        run: gcc -o gr gr.c		
+      - name: Run Tests		
+        run: ./test_script > test_results.txt		
 
-      - name: upload binary			
+      - name: Upload Test Results		
+        if: ${{ always() }}
         uses: actions/upload-artifact@v5
         with:
-          name: Tennis Utility			
-          path: ./tn
-
-
-
-
-
-name: CI - Test bn Utility
-on:
-push:
-branches: [ "main" ]  watch the spacing here
-jobs:
-test:  a test job
-runs-on: ubuntu-latest  using ubuntu
-steps:
-- uses: actions/checkout@v4  check out the repo
-- name: Run Tests  subtask name
-run: ./test_script > test_results.txt  test command
-- name: Upload Test Results  subtask name
-if: ${{ always() }}  do this even if the previous
-subtask returned a fail code
-uses: actions/upload-artifact@v4  this is an upload task
-with:
-name: Test Results  artifact name
-path: ./test_results.txt  file to upload
+          name: Test Results			
+          path: ./test_results.txt
