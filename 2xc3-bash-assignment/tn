@@ -62,8 +62,7 @@ get_input_user()
         then
             stats "$name"
         else
-            echo -e $red"/r"
-            usage
+            echo -e $red"Badly formatted name: $name"$reset
             exit 3
         fi
     done  
@@ -116,6 +115,62 @@ get_data_file()
     fi
 }
 
+###########################
+# Display the wins and losses for one player by extracting data from data_file (using get_data_file). Cut file using delimiter ',', first part is winner, second part loser. count all instances of player in 1st part to calculate wins, and in 2nd part to calculate losses.
+# Globals: player
+# Arguments: player
+# Outputs: Display the wins and losses for one player. 
+# Returns: N.A.
+###########################
+stats()
+{   
+    if [ $# = 1 ]
+    then
+        player="$1"
+    elif [ $# = 2 ]
+    then
+        gender=$1
+        player=$2
+    elif [ $# = 3 ]
+    then
+        year=$1
+        gender=$2
+        player=$3
+    fi
+    get_data_file
+    # Extract the winners and count exact matches for this player.
+    wins=$( cut -d ',' -f 1 "$data_file" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -F -x -c "$player" )  ##cuts line using ',', stores only 1st column, trims whitespaces, matches using grep with player
+
+    # Extract the losers and count exact matches for this player.
+    losses=$(cut -d ',' -f 2 "$data_file" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -F -x -c "$player")  ##cuts line using ',', stores only 2nd column, trims whitespaces, matches using grep with player
+
+    # Print the player's statistics.
+    echo "$player"
+    echo -e "\t$wins wins, $losses losses"
+}
+
+###########################
+# Display the top 10 players by number of wins.
+# Globals: player
+# Arguments: player
+# Outputs: Display the top 10 players by number of wins.
+# Returns: N.A.
+###########################
+top10()
+{
+    get_data_file
+    temp_file=".tn_temp" ## create temporary file to store results, then output results from temp_file, then remove temp_file
+    # Extract all winners, count their wins, and sort by count.
+    cut -d ',' -f 1 "$data_file" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | sort | uniq -c | sort -rn | head -10 > "$temp_file"  ##cuts line using ',', stores only 1st column, trims whitespaces, sorts alphabetically, removes duplicates, counts instances of duplicates, sorts in descending order and stores only top 10
+    # Read each count and player name from the temporary file.
+    while read -r wins player
+    do
+        losses=$(cut -d ',' -f 2 "$data_file" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -F -x -c "$player") # Calculate the player's losses by cutting line using ',', then trimming whitespaces and matching with player
+        echo "$player"
+        echo -e " $wins wins, $losses losses"
+    done < "$temp_file"
+    rm -f "$temp_file" # Remove the temporary file after output displayed.
+}
 
 
 ##################################################################################################
@@ -170,6 +225,7 @@ then
         if [[ "$2" =~ ^[0-9]{4}$ ]]
         then
             year="$2"
+            print_heading
         elif [[ "$2" =~ ^[mMwW]$ ]]
         then
             gender="$2"
@@ -179,7 +235,7 @@ then
                 usage
                 exit 1
             fi
-        print_heading
+            print_heading
         else
             echo -e $red"Bad second parameter: $2" >&2 # no other 2nd argument allowed
             usage
