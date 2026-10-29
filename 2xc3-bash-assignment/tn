@@ -7,77 +7,215 @@
 #
 ## Made by Khuban Fatima, fatimk9 400651458 for Assignment 02 SFWRENG 2XC3 course.
 
-#stats()  #given a name, gender, and year output the win/loss counts
-#top10()  #given a gender and year output the top 10 players by number of wins
-#usage  #output usage string to stderr
-#help()   #output help text to stdout
-
 ##Color Values for easy access
 yellow="\033[0;33m"
 red="\033[0;31m"
 green="\033[0;32m"
 reset="\033[0m"
 blue="\033[0;34m"
+orange="\033[38;5;208m"
 
 ##Default Values
-year= 2025
-gender= W
-top10= false
+year="2025"
+gender="W"
 
-## taking arguments from user
-
-##
-
-
-
-## help statement/string
+###########################
+# Display help instructions to standard output.
+# Globals: None
+# Arguments: None
+# Outputs: displays the title and version of the app, followed by a brief overview, the usage, and a list of the arguments and their uses. 
+# Returns: N.A.
+###########################
 help () {
-    #usage
     echo "tn - Tennis Statistics Utility"
-    echo -e "Version 1.0\n"
+    echo -e "Version 1.0"
     echo -e "Display tennis player win/loss statistics or list the top 10 players."
     echo -e "Usage:\ttn [<-t>] [<year>] [<men's or women's: m|M|w|W>]"
-    echo -e "All command line options can be omitted, but if used, they must appear in the order shown above."
-    echo -e "- The <year> must be a four digit integer. If missing, default value is “2025”."
-    echo -e "- If m, M, w or W is missing, default value is “W”." 
-    echo -e "- When run with the -t flag, the top 10 players in descending order of number of wins for the given year is printed."
-    echo -e "- When -t flag is not used, the utility accepts a list of names, one name per line, and prints the number of wins and losses for each player."
-    return 0
+    echo -e "List of parameters:\t<-t>\t\tDisplays the top 10 winners\n\t\t\t<year>\t\tSpecify the year of the match\n\t\t\t<m|M|W|w>\tSpecify if match was of the women's association or the men's association.\n\t\t\t<--help>\tDisplay this help message."
+    echo -e "All command line options can be omitted, but if used, they must appear in the order shown above.\n- The <year> must be a four digit integer. If missing, default value is “2025”.\n- If m, M, w or W is missing, default value is “W”.\n- When run with the -t flag, the top 10 players in descending order of number of wins for the given year is printed.\n- When -t flag is not used, the utility accepts a list of names, one name per line, and prints the number of wins and losses for each player."
+    exit 0
 }
 
-## usage string/statement
+###########################
+# Display the usage instructions to standard error.
+# Globals: None
+# Arguments: None
+# Outputs: displays "Usage: tn [<-t>] [<year>] [<men's or women's: m|M|w|W>]" on stderr
+# Returns: N.A.
+###########################
 usage(){
     echo -e "Usage:\ttn [<-t>] [<year>] [<men's or women's: m|M|w|W>]"$reset >&2  ##redirects error to stderr instead of stdout
 }
 
-stats(){
+##########################
+# Gets input from user using the keyboard, checks it for formatting then uses stats to diplay wins/losses until terminated (EOF)
+# Globals: None
+# Arguments: name
+# Outputs: Uses stat to display name (player) stats if the name exists and is formatted correctly
+# Returns: 3: if name is not formatted correctly
+###########################
+get_input_user()
+{
+    while read -r name      # reads input from stdin until EOF
+    do
+        if [[ "$name" =~ ^[A-Za-z[:space:]-]+$ ]]
+        then
+            stats "$name"
+        else
+            echo -e $red"/r"
+            usage
+            exit 3
+        fi
+    done  
+}
+###########################
+# Print the title for the selected gender (league) and year
+# Globals: $gender, $year
+# Arguments: $2=$gender ; $1=$year 
+# Outputs: displays the title based on league and year
+# Returns: None
+###########################
+print_heading() {
+    if [[ "$gender" =~ ^[mM]$ ]]; 
+    then
+        echo "Men's Tennis $year"
+    elif [[ "$gender" =~ ^[wW]$ ]];
+    then
+        echo "Women's Tennis $year"
+    fi
 
-    return 0
+    echo "==================="
+}
+
+###########################
+# Find the data file for the selected year (Assuming that the direcory with data will be within the project directory). Stores that file in data_file
+# Globals: $data_file
+# Arguments: $2=$gender ; $1=$year 
+# Outputs: None
+# Returns: None
+###########################
+get_data_file() 
+{   ## data_file_name_example: atp_results_1968.txt
+    if [[ "$gender" =~ ^[mM]$ ]]; 
+    then 
+        data_file="./tennis_data/atp_results_${year}.txt"
+    elif [[ "$gender" =~ ^[wW]$ ]]; 
+    then
+        data_file="./tennis_data/wta_results_${year}.txt"
+    fi
+    
+    if [ ! -f "$data_file" ]; 
+    then
+        if [[ "$gender" =~ ^[mM]$ ]] 
+        then
+            echo -e $orange"No men's tennis data for $year" >&2
+        else
+            echo -e $orange"No women's tennis data for $year" >&2
+        fi
+        exit 4
+    fi
 }
 
 
-if [ $# = 0 ]
+
+##################################################################################################
+
+## MAIN FUNCTION:
+## This is the main program, which combines all related functions together using a series of conditions sing if-elif-else  
+## and is mainly responsible for execution of the program functions.
+
+if [ "$1" = "--help" ] #--help call
 then
-    name= scanf()
-elif [ $# = 1 ]
+    help
+    exit 0
+fi
+
+## Main Sequence / control structure
+if [ $# -eq 0 ] # no arguments given
 then
-    if  [ $1 = '--help' ] ## help
-    then
-        help   # prints help statement
-    elif [ $1 = '-t' ]
-    then
-        top10
-    elif [ $1 = '[mwWM]{1}' ]  ##men's or women's
-    then
-        stats
-    fi
-elif [ $# = 3 ]
+    print_heading
+    get_input_user
+
+### 1 argument given
+elif [ $# -eq 1 ] 
 then
-    if [[ $* =~ ^(-t)?[[:space:]]*([0-9]{4})?[[:space:]]*([mMwW])?$ ]]
+    if [ "$1" = '-t' ]  # -t flag
     then
-        echo "right; case to match expression with regex"
+        print_heading
+        top10 # top10 should call stat
+
+    elif [[ "$1" =~ ^[0-9]{4}$ ]] # year 4 digit
+    then
+        year="$1"
+        print_heading
+        get_input_user #stat
+
+    elif [[ "$1" =~ ^[mMwW]$ ]] # A league can be specified without a year.
+    then
+        gender="$1"
+        print_heading
+        get_input_user #stat
     else
-        echo -e $red"\r"
+        echo -e $red"Bad first parameter: $1" >&2
+        usage
+        exit 2
+    fi
+
+### 2 arguments given
+elif [ "$#" -eq 2 ]
+then
+    if [ "$1" = "-t" ] ## tn -t
+    then
+        # After -t, take a gender or year.
+        if [[ "$2" =~ ^[0-9]{4}$ ]]
+        then
+            year="$2"
+        elif [[ "$2" =~ ^[mMwW]$ ]]
+        then
+            gender="$2"
+            if [ "$#" -eq 3 ] # No 3rd argument after gender with -t flag.
+            then
+                echo -e $red"Extra parameter: $3" >&2
+                usage
+                exit 1
+            fi
+        print_heading
+        else
+            echo -e $red"Bad second parameter: $2" >&2 # no other 2nd argument allowed
+            usage
+            exit 2
+        fi
+        top10 #calls stats (in loop of 10) with values of year and gender
+    elif [[ "$1" =~ ^[0-9]{4}$ ]] ## tn year 
+    then
+        year="$1"
+        if [[ "$2" =~ ^[mMwW]$ ]]   # tn year gender
+        then
+            gender="$2"
+            print_heading
+            get_input_user #stat
+        else
+            echo -e $red"Bad second parameter: $2" >&2
+            usage
+            exit 2
+        fi
+    else
+        echo -e $red"Extra parameter: $2" >&2 # No argument after gender. Only user input allowed when user is prompted for input.
+        usage
+        exit 1
+    fi
+
+### 3 arguments given. only possible with -t year gender
+elif [ "$#" -eq 3 ]
+then
+    if ( [ "$1" = "-t" ] && [[ "$2" =~ ^[0-9]{4}$ ]] && [[ "$3" =~ ^[mMwW]$ ]] )
+    then
+        year="$2"
+        gender="$3"
+        print_heading
+        top10
+    else
+        echo -e $red"Bad third parameter: $3" >&2
         usage
         exit 2
     fi
@@ -86,346 +224,7 @@ then
     echo -e $red"\nToo many arguments\r" #prints usage statement in red
     usage
     exit 1
-#else
-#then
-#    echo -e $yellow"dooo"$reset
-fi
-#usage  #output usage string to stderr
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Taking arguments from the user
-
-year=2025
-gender="W"
-top_mode=false
-
-# --help must always be the first argument.
-if [ "$1" = "--help" ]; 
-then
-    help
-    exit 0
 fi
 
-# Too many arguments
-if [ "$#" -gt 3 ]; then
-    echo "Too many parameters" >&2
-    usage
-    exit 1
-fi
-
-# No arguments: use defaults
-if [ "$#" -gt 0 ]; 
-then
-    :
-
-# One argument
-elif [ "$#" -eq 1 ]; then
-    if [ "$1" = "-t" ]; then
-        top_mode=true
-
-    elif [[ "$1" =~ ^[0-9]{4}$ ]]; then
-        year="$1"
-
-    elif [[ "$1" =~ ^[mMwW]$ ]]; then
-        gender="$1"
-
-    else
-        echo "Bad first parameter: $1" >&2
-        usage
-        exit 2
-    fi
-
-# Two arguments
-elif [ "$#" -eq 2 ]; then
-    if [ "$1" = "-t" ]; then
-        top_mode=true
-
-        if [[ "$2" =~ ^[0-9]{4}$ ]]; then
-            year="$2"
-
-        elif [[ "$2" =~ ^[mMwW]$ ]]; then
-            gender="$2"
-
-        else
-            echo "Bad second parameter: $2" >&2
-            usage
-            exit 2
-        fi
-
-    elif [[ "$1" =~ ^[0-9]{4}$ ]]; then
-        year="$1"
-
-        if [[ "$2" =~ ^[mMwW]$ ]]; then
-            gender="$2"
-        else
-            echo "Bad second parameter: $2" >&2
-            usage
-            exit 2
-        fi
-
-    elif [[ "$1" =~ ^[mMwW]$ ]]; then
-        gender="$1"
-        echo "Extra parameter: $2" >&2
-        usage
-        exit 1
-
-    else
-        echo "Bad first parameter: $1" >&2
-        usage
-        exit 2
-    fi
-
-# Three arguments
-elif [ "$#" -eq 3 ]; then
-    if [ "$1" = "-t" ]; then
-        top_mode=true
-
-        if [[ "$2" =~ ^[0-9]{4}$ ]]; then
-            year="$2"
-        else
-            echo "Bad second parameter: $2" >&2
-            usage
-            exit 2
-        fi
-
-        if [[ "$3" =~ ^[mMwW]$ ]]; then
-            gender="$3"
-        else
-            echo "Bad third parameter: $3" >&2
-            usage
-            exit 2
-        fi
-
-    elif [[ "$1" =~ ^[0-9]{4}$ ]] && [[ "$2" =~ ^[mMwW]$ ]]; then
-        echo "Extra parameter: $3" >&2
-        usage
-        exit 1
-
-    elif [[ "$1" =~ ^[mMwW]$ ]]; then
-        echo "Extra parameter: $2" >&2
-        usage
-        exit 1
-
-    else
-        echo "Bad first parameter: $1" >&2
-        usage
-        exit 2
-    fi
-fi
-
-# Convert gender to uppercase
-gender="${gender^^}"
-
-# Call the appropriate function
-if [ "$top_mode" = true ]; then
-    top10 "$gender" "$year"
-else
-    stats "$gender" "$year"
-fi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#!/bin/bash
-
-# This program develops a utility named tn that works with an adapted
-# subset of women's and men's tennis match data.
-# Made by Khuban Fatima, fatimk9, 400651458 for SFWRENG 2XC3.
-
-yellow="\033[0;33m"
-red="\033[0;31m"
-green="\033[0;32m"
-reset="\033[0m"
-
-year=2025
-gender="W"
-top_mode=false
-
-## Help statement
-
-
-## Print an error and usage, then exit
-argument_error() {
-    echo -e "${red}$1${reset}" >&2
-    usage
-    exit "$2"
-}
-
-## Print the title for the selected league and year
-heading() {
-    if [ "$gender" = "M" ]; then
-        echo "Men's Tennis $year"
-    else
-        echo "Women's Tennis $year"
-    fi
-
-    echo "==================="
-}
-
-## Find the data file for the selected year
-get_data_file() {
-    if [ "$gender" = "M" ]; then
-        data_file="tennis_data/atp_matches_${year}.csv"
-    else
-        data_file="tennis_data/wta_matches_${year}.csv"
-    fi
-
-    if [ ! -f "$data_file" ]; then
-        if [ "$gender" = "M" ]; then
-            echo "No men's tennis data for $year" >&2
-        else
-            echo "No women's tennis data for $year" >&2
-        fi
-        exit 4
-    fi
-}
-
-## Given a name, gender, and year, output the win/loss counts
-stats() {
-    player_name="$1"
-    wins=0
-    losses=0
-
-    while IFS= read -r match_line; do
-        # These checks assume each data line starts with the winner's
-        # name and contains the loser's name after it.
-        if [[ "$match_line" == "$player_name,"* ]]; then
-            wins=$((wins + 1))
-        elif [[ "$match_line" == *",$player_name" ]]; then
-            losses=$((losses + 1))
-        fi
-    done < "$data_file"
-
-    echo "$player_name"
-    echo "    $wins wins, $losses losses"
-}
-
-## Given a gender and year, output the top 10 players by wins
-top10() {
-    echo "Top 10 requires counting and sorting all player names in the data file."
-    echo "This function needs to be adapted to the exact format of your tennis_data files."
-}
-
-## Handle --help before checking other arguments
-if [ "$1" = "--help" ]; then
-    help
-    exit 0
-fi
-
-## Check the number and format of command-line arguments
-if [ "$#" -gt 3 ]; then
-    argument_error "Too many parameters" 1
-fi
-
-## First parameter
-if [ "$#" -ge 1 ]; then
-    if [ "$1" = "-t" ]; then
-        top_mode=true
-
-    elif [[ "$1" =~ ^[0-9]{4}$ ]]; then
-        year="$1"
-
-    elif [[ "$1" =~ ^[mMwW]$ ]]; then
-        gender="${1^^}"
-
-    else
-        argument_error "Bad first parameter: $1" 2
-    fi
-fi
-
-## Second parameter
-if [ "$#" -ge 2 ]; then
-    if [ "$1" = "-t" ]; then
-        if [[ "$2" =~ ^[0-9]{4}$ ]]; then
-            year="$2"
-        elif [[ "$2" =~ ^[mMwW]$ ]]; then
-            gender="${2^^}"
-        else
-            argument_error "Bad second parameter: $2" 2
-        fi
-
-    elif [[ "$1" =~ ^[0-9]{4}$ ]]; then
-        if [[ "$2" =~ ^[mMwW]$ ]]; then
-            gender="${2^^}"
-        else
-            argument_error "Bad second parameter: $2" 2
-        fi
-
-    elif [[ "$1" =~ ^[mMwW]$ ]]; then
-        argument_error "Extra parameter: $2" 1
-    fi
-fi
-
-## Third parameter
-if [ "$#" -eq 3 ]; then
-    if [ "$1" = "-t" ]; then
-        if [[ "$2" =~ ^[0-9]{4}$ ]]; then
-            year="$2"
-        else
-            argument_error "Bad second parameter: $2" 2
-        fi
-
-        if [[ "$3" =~ ^[mMwW]$ ]]; then
-            gender="${3^^}"
-        else
-            argument_error "Bad third parameter: $3" 2
-        fi
-
-    elif [[ "$1" =~ ^[0-9]{4}$ ]] && [[ "$2" =~ ^[mMwW]$ ]]; then
-        argument_error "Extra parameter: $3" 1
-    fi
-fi
-
-## Locate the selected year's data file
-get_data_file
-
-## Run the selected operation
-if [ "$top_mode" = true ]; then
-    heading
-    top10 "$gender" "$year"
-else
-    heading
-
-    ## Read player names from standard input
-    while IFS= read -r player_name; do
-        if [[ "$player_name" =~ ^[a-zA-Z\ -]+$ ]]; then
-            stats "$player_name" "$gender" "$year"
-        else
-            echo "Badly formatted name: $player_name" >&2
-            exit 3
-        fi
-    done
-fi
+###################################################################################
 
