@@ -36,7 +36,7 @@ jobs:
           chmod +x test_script
           ./test_script > test_results.txt
           test_status=$?
-          gcov main.c arguments.c good.c palindrome.c
+          gcov ic.c arguments.c good.c palindrome.c
           exit $test_status
 
       - name: Upload test reports
