@@ -19,7 +19,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ic-executable
-          path: ic
+          path: ./ic
 
   test:
     runs-on: ubuntu-latest
