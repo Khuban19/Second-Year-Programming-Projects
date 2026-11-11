@@ -20,5 +20,5 @@ Future planned features (optional)
 - The players fill in the empty boxes with numbers from 0-9 and try to complete the puzzle. The game has features to let players check their answers, get hints, and it also solves the puzzle once prompted by the user.
 
 ## Credits
-- This game has been developed by Khuban Fatima (@Khuban19), Sadia Nawshin (@Sadia0905), Yasmin Shafeyy(@Yasminlshafei) and Shahd Safi(@ShahdSafi) for the SFWRENG 2XC3 course project.
-- Reference material used for development of this project includes course lectures and tutorials delivered by Dr. Sam Scott and his teaching assistants (Meena and Karan).
+This game has been developed by Khuban Fatima (@Khuban19), Sadia Nawshin (@Sadia0905), Yasmin Shafeyy(@Yasminlshafei) and Shahd Safi(@ShahdSafi) for the SFWRENG 2XC3 course project.
+Reference material used for development of this project includes course lectures and tutorials delivered by Dr. Sam Scott and his teaching assistants (Meena and Karan).
