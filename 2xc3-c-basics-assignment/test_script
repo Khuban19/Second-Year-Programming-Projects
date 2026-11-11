@@ -153,7 +153,6 @@ test './ictest' 0 '2245 2267 2689 2357 7189 2950 2059 2056 2069 2065 2967 2767' 
 2967: N
 2767: Y' ''
 
-
 # Test range of good integers
 test './ictest -s 22 -f 27' 0 '' '22
 23
@@ -314,5 +313,5 @@ test './ictest -c P' 1 '2987892 radar' '2987892: Y' 'Input Error: Possibly cause
 # Invalid input in default mode
 test './ictest' 1 '2342 abc' '2342: Y' 'Input Error: Possibly caused by non-integer.'
 
-
-
+# return code
+exit $fails
