@@ -18,7 +18,7 @@ int read_arguments(int argc, char *argv[], int *palindrome, int *range_mode, lon
 {
     int has_start = 0;
     int has_finish = 0;
-    int has_check = 0;      
+    int has_check = 0;                  
 
     *palindrome = 0;
     *range_mode = 0;
