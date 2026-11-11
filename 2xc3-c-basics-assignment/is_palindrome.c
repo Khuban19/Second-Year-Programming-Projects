@@ -11,7 +11,7 @@ It might not be possible to do this without a recursive helper function. See the
 static int palindrome_check(long n, long divisor)  //helper function
 {
     long first_dig;
-    long last_dig;   
+    long last_dig;             
 
     if (divisor < 10) //if divisor < 10 so only 1 digit num, automatically palindrome
     {
