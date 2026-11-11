@@ -14,7 +14,7 @@ static int check_num(long n, int palindrome)
     if (palindrome) //if palindrome = true, launch ispalindrome()
         return ispalindrome(n);
     else //else launch isgood()
-        return isgood(n); 
+        return isgood(n);  
 }
 
 

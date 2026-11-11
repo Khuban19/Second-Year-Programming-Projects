@@ -13,7 +13,7 @@
 
 int isgood(long n)
 {
-    long temp = n;
+    long temp = n; 
     long digit;
     int count = 0;
 
