@@ -26,7 +26,7 @@ static void process_range(long start, long finish, int palindrome)
     {
         if (check_num(n, palindrome)) //if palindrome then print, else if good then print, otherwise don't
             printf("%ld\n", n);
-    }
+    } 
 }
 
 

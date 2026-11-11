@@ -22,7 +22,7 @@ int read_arguments(int argc, char *argv[], int *palindrome, int *range_mode, lon
 
     *palindrome = 0;
     *range_mode = 0;
-    *start = 0;
+    *start = 0; 
     *finish = 0;
 
     for (int i=1; i<argc; i++)  //loop along entire length of arguments of ./ic
