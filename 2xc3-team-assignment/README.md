@@ -10,9 +10,9 @@ Challenges we overcame (optional)
 Future planned features (optional)
 
 ## Installation Instructions
-How to compile and run the project
-How to install dependencies (optional)
-How to set up the development environment (optional)
+- How to compile and run the project   
+- How to install dependencies (optional)
+- How to set up the development environment (optional)
 
 ## Usage
 - Usage string and full help info
