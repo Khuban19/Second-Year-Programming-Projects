@@ -85,18 +85,234 @@ test() {
 ##########################################
 
 # simple success
-#test './ictest' 0 "2342" "2342: Y" ''
+test './ictest' 0 "2342" "2342: Y" ''
 
 # multi line success
-#test './ictest' 0 '2342 2341' '2342: Y
-#2341: N' ''
+test './ictest' 0 '2342 2341' '2342: Y
+2341: N' ''
 
 # error case
-#test './ictest -c P' 1 '2987892 radar' '2987892: Y' 'Input Error: Possibly caused by non-integer.'  
+test './ictest -c P' 1 '2987892 radar' '2987892: Y' 'Input Error: Possibly caused by non-integer.'  
 
 # multi line error case 
-#test './ictest -f 100 -s 1000' 1 '' '' 'Error: Bad range [1000, 100].
-#Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+test './ictest -f 100 -s 1000' 1 '' '' 'Error: Bad range [1000, 100].
+Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
 
-# return code
-#exit $fails
+##########################################
+# MY TEST CASES
+##########################################
+####################################################################################################################
+##########################################
+# GOOD INTEGER TESTS
+##########################################
+
+# Original simple success
+test './ictest' 0 "2342" "2342: Y" ''
+
+# Original multi-line success
+test './ictest' 0 '2342 2341' '2342: Y
+2341: N' ''
+
+# Test several good and bad integers
+test './ictest' 0 '4342 2341 3476 -4342 -2341' '4342: Y
+2341: N
+3476: N
+-4342: Y
+-2341: N' ''
+
+# Test single-digit integers
+test './ictest' 0 '2 3 4 5 6 7 8 0' '2: Y
+3: N
+4: Y
+5: N
+6: Y
+7: N
+8: Y
+0: Y' ''
+
+# Test negative single-digit integers
+test './ictest' 0 '-2 -3 -4 -5 -6 -7 -8' '-2: Y
+-3: N
+-4: Y
+-5: N
+-6: Y
+-7: N
+-8: Y' ''
+
+# Original larger set of good integer examples
+test './ictest' 0 '2245 2267 2689 2357 7189 2950 2059 2056 2069 2065 2967 2767' '2245: Y
+2267: Y
+2689: N
+2357: N
+7189: N
+2950: N
+2059: N
+2056: N
+2069: N
+2065: N
+2967: N
+2767: Y' ''
+
+
+# Test range of good integers
+test './ictest -s 22 -f 27' 0 '' '22
+23
+25
+27' ''
+
+# Test negative range
+test './ictest -s -8 -f 8' 0 '' '-8
+-6
+-4
+-2
+0
+2
+4
+6
+8' ''
+
+
+##########################################
+# PALINDROME TESTS
+##########################################
+
+# Test palindrome and non-palindrome integers
+test './ictest -c p' 0 '12321 12345 -1001 -12321 10 0 7 -7 1221 100' '12321: Y
+12345: N
+-1001: Y
+-12321: Y
+10: N
+0: Y
+7: Y
+-7: Y
+1221: Y
+100: N' ''
+
+# Test even-length palindromes
+test './ictest -c p' 0 '1221 4554 1001 123321 123456' '1221: Y
+4554: Y
+1001: Y
+123321: Y
+123456: N' ''
+
+# Test negative palindromes
+test './ictest -c p' 0 '-121 -1221 -12321 -12345' '-121: Y
+-1221: Y
+-12321: Y
+-12345: N' ''
+
+# Test palindrome range
+test './ictest -c p -s -11 -f 11' 0 '' '-11
+-9
+-8
+-7
+-6
+-5
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+11' ''
+
+# Test a single palindrome using -s
+test './ictest -c p -s 12321' 0 '' '12321' ''
+
+# Test a single palindrome using -f
+test './ictest -c p -f 1221' 0 '' '1221' ''
+
+# Test palindrome range with no matching values
+test './ictest -c p -s 12 -f 19' 0 '' '' ''
+
+
+##########################################
+# COMMAND-LINE ARGUMENT TESTS
+##########################################
+
+# Test uppercase G
+test './ictest -c G' 0 '2342' '2342: Y' ''
+
+# Test lowercase g
+test './ictest -c g' 0 '2342' '2342: Y' ''
+
+# Test uppercase P
+test './ictest -c P' 0 '12321' '12321: Y' ''
+
+# Test options in a different order
+test './ictest -f 4342 -c g -s 4342' 0 '' '4342' ''
+
+# Test -s by itself
+test './ictest -s 4342' 0 '' '4342' ''
+
+# Test -f by itself
+test './ictest -f 4342' 0 '' '4342' ''
+
+# Test default mode with empty input
+test './ictest' 0 '' '' ''
+
+# Test help
+test './ictest --help' 0 '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]
+
+Options:
+  -c p|P    Check whether numbers are palindromes.
+  -c g|G    Check whether numbers are good integers (default).
+  -s START  Set the beginning of the range.
+  -f FINISH Set the end of the range.
+
+If neither -s nor -f is provided, numbers are read from standard input.
+If only one of -s or -f is provided, that value is checked by itself.' ''
+
+
+##########################################
+# INVALID ARGUMENT TESTS
+##########################################
+
+# Invalid -c value
+test './ictest -c x' 1 '' '' 'Error: -c option incorrect.
+Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Missing -c value
+test './ictest -c' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Missing -s value
+test './ictest -s' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Missing -f value
+test './ictest -f' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Unknown option
+test './ictest -x' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Positional argument is not allowed
+test './ictest 1234' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Duplicate -c option
+test './ictest -c g -c p' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Duplicate -s option
+test './ictest -s 10 -s 20' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Duplicate -f option
+test './ictest -f 10 -f 20' 1 '' '' 'Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Start greater than finish
+test './ictest -f 100 -s 1000' 1 '' '' 'Error: Bad range [1000, 100].
+Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]'
+
+# Original invalid input test
+test './ictest -c P' 1 '2987892 radar' '2987892: Y' 'Input Error: Possibly caused by non-integer.'
+
+# Invalid input in default mode
+test './ictest' 1 '2342 abc' '2342: Y' 'Input Error: Possibly caused by non-integer.'
+
+
+
