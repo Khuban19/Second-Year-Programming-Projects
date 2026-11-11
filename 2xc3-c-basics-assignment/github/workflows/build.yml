@@ -13,9 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build executable
-        run: |
-            rm -f ictest *.gcda *.gcno *.gcov
-            make ic
+        run: make ic
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
