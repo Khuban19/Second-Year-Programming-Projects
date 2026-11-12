@@ -32,6 +32,9 @@ jobs:
         run: make ictest
 
       - name: Run tests and coverage
+        env:
+          GCOV_PREFIX: .
+          GCOV_PREFIX_STRIP: 99
         run: |
           chmod +x test_script
           ./test_script > test_results.txt
