@@ -6,7 +6,7 @@
 #include "arguments.h"
 #include "is_good.h"
 #include "is_palindrome.h"
-
+          
 
 //it checks whether a number is palindrome or good, based on checking mode.
 static int check_num(long n, int palindrome) 
@@ -15,7 +15,7 @@ static int check_num(long n, int palindrome)
         return ispalindrome(n);
     else //else launch isgood()
         return isgood(n);                                       
-}
+}   
 
 
 //Processes all integers in the range and only prints the integers that satisfy the condition.

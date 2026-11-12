@@ -5,7 +5,7 @@
 
  Made by Khuban Fatima (400651458) for Assignment 03 C Basics for SFWRENG 2XC3.
  */
-
+     
 
 // starts with even, then alternates to prime numbers. The format: even, prime, even, prime,.....
 
