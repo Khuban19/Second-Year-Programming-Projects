@@ -15,7 +15,7 @@ int isgood(long n)
 {
     long temp = n;                                   
     long digit;
-    int count = 0;            
+    int count = 0;                
 
     do //counts the number of digits in n
     {

@@ -8,7 +8,7 @@ information back to the main function
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "arguments.h"    
+#include "arguments.h"        
 
 #define USAGE "Usage: ic [-c p|g|P|G] [-s START] [-f FINISH]" //global usage string
 
