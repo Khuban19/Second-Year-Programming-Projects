@@ -4,7 +4,7 @@ It might not be possible to do this without a recursive helper function. See the
 
  Made by Khuban Fatima (400651458) for Assignment 03 C Basics for SFWRENG 2XC3.
  */
-#include "is_palindrome.h"    
+#include "is_palindrome.h"        
    
 
 //plaindrome_check is a helper function that takes a number n and a divisor as parameters and returns 1 for palindrome and 0 for not palindrome. It is recursive so it calls itself within function

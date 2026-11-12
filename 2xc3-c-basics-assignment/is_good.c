@@ -9,7 +9,7 @@
 
 // starts with even, then alternates to prime numbers. The format: even, prime, even, prime,.....
 
-#include "is_good.h"
+#include "is_good.h"      
 
 int isgood(long n)
 {      
