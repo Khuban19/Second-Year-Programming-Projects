@@ -3,11 +3,14 @@
  * This file will not compile as is. You need to create the digits function.
  *
  */
-#include <stdio.h>
+
+// Made by Khuban Fatima, 400651458, fatimk9 for Labs SFWRENG 2XC3
+
+ #include <stdio.h>
 #include <stdlib.h>
 
 
-long digits(long n, int *max, int *min);
+long digits(long n, int *max, int *min);  // added prototype
 
 /* Main function. Runs test cases for the digits function.
  * Exits with failure code on first test case fail.
@@ -30,7 +33,7 @@ int main() {
     return EXIT_SUCCESS;
 }
 
-long digits(long n, int *max, int *min)
+long digits(long n, int *max, int *min)  //added stub
 {
     return -1;
 
