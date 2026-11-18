@@ -26,6 +26,51 @@ int main() {
         puts("failure");
         return EXIT_FAILURE;
     }
-
+    n = 152918;
+    sum = digits(n, &max, &min);
+    printf("%ld: sum %d, min %d, max %d\n", n, sum, min, max);
+    if (max == 9 && min == 1 && sum == 26) {
+        puts("success");
+    } else {
+        puts("failure");
+        return EXIT_FAILURE;
+    }
+    n = 0;
+    sum = digits(n, &max, &min);
+    printf("%ld: sum %d, min %d, max %d\n", n, sum, min, max);
+    if (max == 0 && min == 0 && sum == 0) {
+        puts("success");
+    } else {
+        puts("failure");
+        return EXIT_FAILURE;
+    }
+    n = 5910;
+    sum = digits(n, &max, &min);
+    printf("%ld: sum %d, min %d, max %d\n", n, sum, min, max);
+    if (max == 9 && min == 0 && sum == 15) {
+        puts("success");
+    } else {
+        puts("failure");
+        return EXIT_FAILURE;
+    }
+    n = 1;
+    sum = digits(n, &max, &min);
+    printf("%ld: sum %d, min %d, max %d\n", n, sum, min, max);
+    if (max == 1 && min == 1 && sum == 1) {
+        puts("success");
+    } else {
+        puts("failure");
+        return EXIT_FAILURE;
+    }
+    n = -6738;
+    sum = digits(n, &max, &min);
+    printf("%ld: sum %d, min %d, max %d\n", n, sum, min, max);
+    if (max == 8 && min == 3 && sum == 24) {
+        puts("success");
+    } else {
+        puts("failure");
+        return EXIT_FAILURE;
+    }
+    
     return EXIT_SUCCESS;
 }

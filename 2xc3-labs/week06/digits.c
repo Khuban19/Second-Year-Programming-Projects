@@ -12,21 +12,27 @@ You can put those statements in a loop and stop when you get to 0. Inside that l
 int digits(long n, int *max, int *min)  //added stub
 {
     int sum=0;
-    *max = -1; *min = 10;
+    *max = -1; *min = 10; //asigns values for comparision of single-digts (0-9)
+    if (n<0)
+        n=-n;
+    if (n>=0 && n<10)
+    {
+        *max=n; 
+        *min=n;
+    }
     while(n != 0)
     {
-        int digit= n%10;
-        if (digit > *max)
+        int digit= n%10; 
+        if (digit > *max) //if digit > max then update max
         {
             *max=digit;
         }
-        else if (digit < *min)
+        if (digit < *min) //if digit < min, update min
         {
             *min = digit;
         }
-        sum+=digit;
-        n=n/10;
+        sum+=digit; //add digits
+        n=n/10; //remove rightmost digit, to check for the entire n
     }
     return sum;
-
 }
