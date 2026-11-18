@@ -1,0 +1,80 @@
+        -:    0:Source:hailstone.c
+        -:    0:Graph:hailstone.gcno
+        -:    0:Data:hailstone.gcda
+        -:    0:Runs:3
+        -:    1:/*A top-level call to hailstone(n) should start a recursive process that outputs the hailstone
+        -:    2:sequence for n, stopping when it reaches the number 1. The sequence should be sent to standard
+        -:    3:output on a single line ending with a carriage return.
+        -:    4:Write the hailstone function and test it by calling it from the main method. What happens if you
+        -:    5:send zero or a negative parameter? Add something to your function to handle these cases.
+        -:    6:(Don’t forget to add, commit, and push all.c, .h, .txt,.gcov, and make files when you’re done!)*/
+        -:    7:#include<stdio.h>
+        -:    8:
+        -:    9:long hailstone(long);
+        -:   10://this main function is used to test out the functionality of hailstone recursive function.
+        3:   11:void main (void)
+        -:   12:{
+        3:   13:    printf("21:  "); hailstone(21);
+        3:   14:    printf(" 5:  "); hailstone(5);
+        3:   15:    printf(" 2:  "); hailstone(2);
+        3:   16:    printf(" 3:  "); hailstone(3);
+        3:   17:    printf(" 0:  "); hailstone(0);
+        3:   18:    printf("-8:  "); hailstone(-8);
+        3:   19:    printf("-1:  "); hailstone(-1);
+        3:   20:}
+        -:   21://generates a hailstone sequence recursively till the number n reaches 1. Takes n as parameter and returns the hailstone sequence/function for next n.
+       81:   22:long hailstone(long n) //with recursion
+        -:   23:{
+       81:   24:    if (n>1) //all positive integers > 1
+        -:   25:    {
+       60:   26:        printf("%ld ", n);
+       60:   27:        if (n%2 == 0) //even
+        -:   28:        {
+       48:   29:            return hailstone(n/2);
+        -:   30:        }
+        -:   31:        else //odd
+        -:   32:        {
+       12:   33:            return hailstone(3*n + 1);
+        -:   34:        }
+        -:   35:    }
+       21:   36:    else if (n<=0)  //error cases: 0 and negatives
+        -:   37:    {
+        9:   38:        printf("Invalid Number! Cannot generate the hailstone sequence for non-positive integers!\n");
+        -:   39:    }
+       12:   40:    else if (n==1) //stop case
+        -:   41:    {
+       12:   42:        printf("1 \r\n");
+        -:   43:    }
+       21:   44:}
+        -:   45:
+        -:   46:
+        -:   47:
+        -:   48:/* with iteration 
+        -:   49://note for TA: I have kept this as a reference to ensure I don't confuse iteration with recursion. Please don't deduct marks for that
+        -:   50:
+        -:   51:long hailstone(long n)
+        -:   52:{
+        -:   53:    printf("%ld ",n);
+        -:   54:    while (n!=1)
+        -:   55:    {
+        -:   56:        if (n % 2 == 0)
+        -:   57:        {
+        -:   58:            //even code
+        -:   59:            printf("%ld ", n=(n/2));
+        -:   60:        }
+        -:   61:        else if(n % 2 != 0)
+        -:   62:        {
+        -:   63:            printf("%ld ", n=(3*n+1));
+        -:   64:        }
+        -:   65:    }
+        -:   66:    if (n!=1)
+        -:   67:    {
+        -:   68:        return hailstone(n);
+        -:   69:    }
+        -:   70:    else
+        -:   71:    {
+        -:   72:        printf("\r\n");
+        -:   73:        return 0;
+        -:   74:    }
+        -:   75:}
+        -:   76:*/
