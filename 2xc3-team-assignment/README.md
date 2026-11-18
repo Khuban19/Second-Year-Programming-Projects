@@ -1,6 +1,6 @@
 # sfwreng-2xc3-team-assignment-group-15
 
-## SUDOKU APP EXTREME!
+## SUJI SUDOKU !
 
 ## Project Description
 The Sudoku app implements a real Sudoku game where the user enters numbers from 0-9, unique to their corresponding block, row and column.  
