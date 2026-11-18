@@ -1,0 +1,42 @@
+        -:    0:Source:digits.c
+        -:    0:Graph:testdigits-digits.gcno
+        -:    0:Data:testdigits-digits.gcda
+        -:    0:Runs:1
+        -:    1:
+        -:    2:// Made by Khuban Fatima, 400651458, fatimk9 for Labs SFWRENG 2XC3
+        -:    3:
+        -:    4:/*
+        -:    5:digits function should examine each decimal digit of n (a long), then return the int sum of all the digits in n. 
+        -:    6:A side-effect of this function call is that when it is complete, the int variables max and min in the main function
+        -:    7:will contain the maximum and minimum digit values from n.
+        -:    8:You can strip the rightmost digit from an integer using digit = n % 10, then remove the rightmost digit with n = n / 10. 
+        -:    9:You can put those statements in a loop and stop when you get to 0. Inside that loop, you can sum and track the minimum and maximum digits.
+        -:   10:*/
+        -:   11:
+        6:   12:int digits(long n, int *max, int *min)  //added stub
+        -:   13:{
+        6:   14:    int sum=0;
+        6:   15:    *max = -1; *min = 10; //asigns values for comparision of single-digts (0-9)
+        6:   16:    if (n<0)
+        1:   17:        n=-n;
+        6:   18:    if (n>=0 && n<10)
+        -:   19:    {
+        2:   20:        *max=n; 
+        2:   21:        *min=n;
+        -:   22:    }
+       25:   23:    while(n != 0)
+        -:   24:    {
+       19:   25:        int digit= n%10; 
+       19:   26:        if (digit > *max) //if digit > max then update max
+        -:   27:        {
+        7:   28:            *max=digit;
+        -:   29:        }
+       19:   30:        if (digit < *min) //if digit < min, update min
+        -:   31:        {
+        9:   32:            *min = digit;
+        -:   33:        }
+       19:   34:        sum+=digit; //add digits
+       19:   35:        n=n/10; //remove rightmost digit, to check for the entire n
+        -:   36:    }
+        6:   37:    return sum;
+        -:   38:}
