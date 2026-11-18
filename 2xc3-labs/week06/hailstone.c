@@ -4,6 +4,11 @@ output on a single line ending with a carriage return.
 Write the hailstone function and test it by calling it from the main method. What happens if you
 send zero or a negative parameter? Add something to your function to handle these cases.
 (Don’t forget to add, commit, and push all.c, .h, .txt,.gcov, and make files when you’re done!)*/
+
+// Made by Khuban Fatima, 400651458, fatimk9 for Labs SFWRENG 2XC3
+
+
+
 #include<stdio.h>
 
 long hailstone(long);
