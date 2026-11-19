@@ -4,3 +4,8 @@ What is one advantage you can see to processing using pointer arithmetic. What i
 Which style of coding do you prefer and why?
 
 Answer:
+I prefer using the indices because I am more comfortable using them, they are easier to understand than pointers. 
+Pointers have a lot of advantages, like being able to access and modify memory while indices are fixed. 
+One advantage of using Pointer arithmetic is that it is more efficient, since the pointer moves from one memory address to another, whereas using indices, 
+the next index always has to recalculate the offset distance from the initial or starting index upon each iteration. 
+The disadvantage is that memory could be corrupted or have errors, since the user can easily accress and modify memory using pointers.
