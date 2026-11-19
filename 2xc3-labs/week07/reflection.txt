@@ -1,0 +1,6 @@
+Question: reflect on the use of pointers vs indices. In C you can treat an array as an indexed data structure and process it
+with the [] operator, or you can treat it as a pointer into memory and process it with the * operator and pointer arithmetic. 
+What is one advantage you can see to processing using pointer arithmetic. What is one disadvantage?
+Which style of coding do you prefer and why?
+
+Answer:
