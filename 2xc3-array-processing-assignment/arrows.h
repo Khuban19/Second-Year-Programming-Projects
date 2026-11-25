@@ -1,5 +1,6 @@
+//made by Khuban Fatima for Assignment 04 SFWRENG 2XC3
+
 #define arrows_h
-#include<stdlib.h>
 #include <stdio.h>
 
 /* Reads a puzzle from `file` (or stdin), sets `rows` and `cols`, and returns
@@ -17,3 +18,4 @@ void solve_puzzle(char *board, int rows, int cols);
 
 /* Prints a `rows` x `cols` puzzle board line-by-line to `file`. */
 void print_puzzle(FILE *file, const char *board, int rows, int cols);
+
