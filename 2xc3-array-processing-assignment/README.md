@@ -22,11 +22,11 @@ The usage string for this utility is:
 
 `arrows [FILE]`
 
-* If `[FILE]` is provided, `arrows` reads the puzzle from that file[cite: 2].
-* If `[FILE]` is not specified, `arrows` reads the puzzle from standard input until EOF[cite: 2, 3].
-* The first integer in the puzzle gives the number of columns (`C`), followed by `R * C` arrow characters (`<`, `>`, `^`, `v`) with optional whitespace[cite: 2, 3].
-* The program prints the original puzzle, then prints the solved board where cleared arrows become `.` and unsolvable blocked arrows become `X`[cite: 2, 3].
-* On invalid input or file errors, `arrows` prints an error message to standard error and exits with `EXIT_FAILURE`[cite: 5].
+* If `[FILE]` is provided, `arrows` reads the puzzle from that file.
+* If `[FILE]` is not specified, `arrows` reads the puzzle from standard input until EOF.
+* The first integer in the puzzle gives the number of columns (`C`), followed by `R * C` arrow characters (`<`, `>`, `^`, `v`) with optional whitespace.
+* The program prints the original puzzle, then prints the solved board where cleared arrows become `.` and unsolvable blocked arrows become `X`.
+* On invalid input or file errors, `arrows` prints an error message to standard error and exits with `EXIT_FAILURE`.
 
 ## Credits:
 
