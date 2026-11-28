@@ -1,5 +1,6 @@
 #define validation_h
 
+char *HELP_VALIDATION;
 /* Checks if a number is between 0 and 9 (1 = valid, 0 = invalid) */
 int is_valid_number(int num);
 
