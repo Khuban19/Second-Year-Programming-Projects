@@ -60,29 +60,29 @@ int solve_board(int board[SIZE][SIZE])
 {
     int row, col;
 
-    /* Base case: no empty cells left, so the puzzle is solved */
+    // Base case: no empty cells left, so the puzzle is solved 
     if (!find_empty(board, &row, &col)) {
         return 1;
     }
 
-    /* Try numbers 1 to 9 in this empty cell */
+    // Try numbers 1 to 9 in this empty cell 
     for (int num = 1; num <= 9; num++) {
-        if (is_valid(board, row, col, num)) {
-            board[row][col] = num;          /* make a guess */
+        if (is_valid_solution(board, row, col, num)) {
+            board[row][col] = num;          // make a guess 
 
-            if (solve_board(board)) {       /* try to solve the rest */
-                return 1;                   /* it worked */
+            if (solve_board(board)) {       // try to solve the rest 
+                return 1;                   // it worked 
             }
 
-            board[row][col] = 0;            /* backtrack: undo the guess */
+            board[row][col] = 0;            // backtrack: undo the guess 
         }
     }
 
-    /* No number worked here, so an earlier guess was wrong */
+    //* No number worked here, so an earlier guess was wrong 
     return 0;
+}
 
-int get_hint(int board[SIZE][SIZE], int *row, int *col, int *value)
-{
+int get_hint(int board[SIZE][SIZE], int *row, int *col, int *value){
     int r, c;
 
     /* No empty cells means nothing to hint */
