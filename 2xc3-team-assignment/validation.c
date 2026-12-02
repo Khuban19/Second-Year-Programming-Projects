@@ -1,6 +1,6 @@
 #include "validation.h"
 
-//char *HELP_VALIDATION="\nValidation\n--------------------\nThis feature of the Suji Sudoku game checks the given numbers for validity such as being single-digit whole numbers (1-9, with 0 indicating an empty cell) unique to their row, column and box (3 x 3).\nIt also ensures that all numbers in the completed grid are correct\nThe feautre is launched when the user provides input to main, main redirects input to validator to check. Incase of any error, validation returns 0 so main can print out error to user.\n The validator also recognizes when the board is complete so it redirects to main to display game end to user"; 
+extern char *HELP_VALIDATION="\nValidation\n--------------------\nThis feature of the Suji Sudoku game checks the given numbers for validity such as being single-digit whole numbers (1-9, with 0 indicating an empty cell) unique to their row, column and box (3 x 3).\nIt also ensures that all numbers in the completed grid are correct\nThe feautre is launched when the user provides input to main, main redirects input to validator to check. Incase of any error, validation returns 0 so main can print out error to user.\n The validator also recognizes when the board is complete so it redirects to main to display game end to user"; 
 
 /* Checks that num is between 0 and 9 */
 int is_valid_number(int num) 
