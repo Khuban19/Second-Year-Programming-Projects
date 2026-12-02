@@ -1,0 +1,22 @@
+
+name: Build Suji Sudoku
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Sudoku
+        run: gcc -o suji gui.c board.c solver.c validation.c
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v5
+        with:
+          name: Suji Sudoku
+          path: ./suji
