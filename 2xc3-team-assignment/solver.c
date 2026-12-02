@@ -78,19 +78,19 @@ int solve_board(int board[SIZE][SIZE])
         }
     }
 
-    //* No number worked here, so an earlier guess was wrong 
+    // No number worked here, so an earlier guess was wrong 
     return 0;
 }
 
 int get_hint(int board[SIZE][SIZE], int *row, int *col, int *value){
     int r, c;
 
-    /* No empty cells means nothing to hint */
+    // No empty cells means nothing to hint 
     if (!find_empty(board, &r, &c)) {
         return 0;
     }
 
-    /* Solve a copy so the player's board stays unchanged */
+    // Solve a copy so the player's board stays unchanged 
     int copy[SIZE][SIZE];
     memcpy(copy, board, sizeof(copy));
 
@@ -98,7 +98,7 @@ int get_hint(int board[SIZE][SIZE], int *row, int *col, int *value){
         return 0;
     }
 
-    /* Give back the empty cell and its answer from the solved copy */
+    // Give back the empty cell and its answer from the solved copy 
     *row = r;
     *col = c;
     *value = copy[r][c];
