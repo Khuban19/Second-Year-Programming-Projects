@@ -15,7 +15,6 @@ int main()
         {0, 0, 0, 4, 1, 9, 0, 0, 5},
         {0, 0, 0, 0, 8, 0, 0, 7, 9}
     };
-    printf("%s", &HELP_VALIDATION);
     printf("Board valid? %d\n", is_board_valid(board));
     printf("Can put 4 at (0, 2)? %d\n", is_valid_move(board, 0, 2, 4));
     printf("Can put 5 at (0, 2)? %d\n", is_valid_move(board, 0, 2, 5));
