@@ -1,0 +1,19 @@
+# compiled files
+*.o
+*.a
+*.out
+
+# coverage files
+*.gcno
+*.gcda
+*.gcov
+
+# executables
+solver_test
+test_solver
+test_game
+playtest_cli
+suji
+
+# editor folder
+.vscode/
