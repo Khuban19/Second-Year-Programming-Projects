@@ -1,14 +1,14 @@
 a. Did we really need to use a parameterized macro to remove this function call, or was it better just to replace the function with a Boolean expression? Justify your answer.
 Answer: 
-I think we did not need to use parameterized macro to remove the function, we could have easily changed it into a boolean expression, since it is easier to code and debug (safer). It also makes the code cleaner and avoid complicated features and side-effects due to parenthesis. Macros are meant for reusing logic across multiple places, so since those functions are only used once so there is no need for using macros.
+I think we did not need to use parameterized macro to remove the function, we could have easily changed it into a boolean expression, since it is easier to code and debug (safer). It also makes the code cleaner and avoid complicated features and side-effects. Macros are meant for reusing logic across multiple places, so since those functions are only used once so there is no need for using macros.
 
 b. In general, when we're looking for performance enhancements, when could it be a good idea to use a parameterized macro to replace a function call, and when is it better to just replace the function call with the equivalent code?
 Answer: 
-We can use a parameterized macro when we want to work across multiple data types (since macros do not perform type checking), or when we to call a function overhead without duplicating code manually. However, it's better to just replace the function call with the code directly when the logic is simple, only used in one or two places, or might receive expressions with side effects since plain code is much easier to read and debug.
+We can use a parameterized macro when we want to work across multiple data types (since macros do not perform type checking), or when we to avoid calling a function overhead without duplicating code manually. However, it's better to just replace the function call with the code directly when the logic is simple, only used in one or two places, or might receive expressions with side effects since plain code is much easier to read and debug.
 
 c. Did you get a better performance improvement by removing function calls or by improving the algorithm? Explain, based on the gprof reports, why it was that one was better than the other?
 Answer: 
-Improving the algorithm in primes4 (only checking factors up to sqrt(n)) gave better performance improvement than just removing the function calls in primes2 and primes3. In the gprof reports, checkfactor is called millions of times in the original program; stopping the loop at sqrt(n) drastically cuts down the total number of calls to checkfactor and skips redundant work, whereas removing function calls only shaves off a tiny bit of call overhead per iteration.
+Improving the algorithm in primes4 (only checking factors up to sqrt(n)) gave better performance improvement than just removing the function calls in primes2 and primes3. In my runs, primes took 25.0966s, primes2 took 4.8130s, primes3 took 4.80s, and primes4 took 0.0426s.In the gprof reports, checkfactor is called millions of times in the original program; stopping the loop at sqrt(n) drastically cuts down the total number of calls to checkfactor and skips redundant work, whereas removing function calls only shaves off a tiny bit of call overhead per iteration.
 
 d. Under what circumstances might it still be a good idea to try to remove function calls from your code?
 Answer: 
