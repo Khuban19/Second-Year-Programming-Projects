@@ -488,7 +488,7 @@ int sudoku_gui_run(const SudokuGUIHooks *hooks, void *context)
                             else if (i == 2) {
                                 if (hooks->solve(context) &&
                                     hooks->is_complete(context)) {
-                                    screen = SCREEN_WIN;
+                                    snprintf(status, sizeof(status), "Puzzle Solved!");
                                 } else {
                                     snprintf(status, sizeof(status),
                                              "Could not solve the puzzle.");

@@ -28,4 +28,24 @@ int solve_board(int board[SIZE][SIZE]);
  */
 int get_hint(int board[SIZE][SIZE], int *row, int *col, int *value);
 
+/*
+ * Solves the ORIGINAL puzzle (givens only) and writes the full solution
+ * into result. Ignores anything the player typed.
+ * Returns 1 on success, 0 if the puzzle is invalid or has no solution.
+ */
+int solve_puzzle(const int original[SIZE][SIZE], int result[SIZE][SIZE]);
+
+/*
+ * Hint based on the original puzzle's solution: finds the first empty
+ * cell on the player's current board and returns its correct number.
+ * Works even if the player has typed wrong numbers elsewhere.
+ * Returns 1 if a hint was found, 0 if no empty cells or no solution.
+ */
+int get_hint_from_original(const int original[SIZE][SIZE],
+                           const int current[SIZE][SIZE],
+                           int *row, int *col, int *value);
+
+/* Prints usage/help text for the solver component. */
+void print_solver_help(void);
+
 #endif

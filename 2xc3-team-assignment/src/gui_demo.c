@@ -1,5 +1,6 @@
 #include "gui.h"
 #include <string.h>
+#include "solver.h"
 
 static const int original_board[9][9] = {
     {5,3,0,0,7,0,0,0,0},
@@ -92,36 +93,30 @@ static int set_value(void *context, int row, int col, int value)
     return 1;
 }
 
-static int get_hint(void *context, int *row, int *col, int *value)
+static int gui_get_hint(void *context, int *row, int *col, int *value)
 {
     (void)context;
 
     if (row == NULL || col == NULL || value == NULL)
         return 0;
 
-    for (int r = 0; r < 9; r++) {
-        for (int c = 0; c < 9; c++) {
-            if (board[r][c] == 0) {
-                *row = r;
-                *col = c;
-                *value = solution[r][c];
-                return 1;
-            }
-        }
-    }
-
-    return 0;
+    int copy[9][9];
+    memcpy(copy, board, sizeof(copy));
+    return get_hint(copy, row, col, value);
 }
+
 
 static int solve(void *context)
 {
     (void)context;
 
-    for (int r = 0; r < 9; r++) {
-        for (int c = 0; c < 9; c++)
-            board[r][c] = solution[r][c];
-    }
+    int copy[9][9];
+    memcpy(copy, original_board, sizeof(copy));
 
+    if (!solve_board(copy))
+        return 0;
+
+    memcpy(board, copy, sizeof(board));
     return 1;
 }
 
@@ -165,7 +160,7 @@ int main(void)
         .is_fixed = is_fixed,
         .set_value = set_value,
         .is_valid_move = is_valid_move,
-        .get_hint = get_hint,
+        .get_hint = gui_get_hint,
         .solve = solve,
         .reset = reset,
         .is_complete = is_complete,
