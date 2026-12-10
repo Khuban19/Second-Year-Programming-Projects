@@ -2,8 +2,6 @@
 #ifndef VALIDATION_H
 #define VALIDATION_H
 
-extern char *HELP_VALIDATION;
-
 /* Checks if a number is between 0 and 9 */
 int is_valid_number(int num);
 
@@ -17,7 +15,7 @@ int check_col(int board[9][9], int c);
 int check_box(int board[9][9], int start_r, int start_c);
 
 /* Checks if placing num at (r, c) is allowed */
-int is_valid_move(int board[9][9], int r, int c, int num);
+int is_valid_move(int board[9][9], const int solution[9][9], int r, int c, int num);
 
 /* Checks if the whole board has no rule breaks */
 int is_board_valid(int board[9][9]);

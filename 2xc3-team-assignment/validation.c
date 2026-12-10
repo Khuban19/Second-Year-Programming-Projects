@@ -1,6 +1,15 @@
-#include "validation.h"
+/*
+ * The validation feature of the Suji Sudoku game checks the given numbers for validity such as being single-digit whole numbers 
+ * (1-9, with 0 indicating an empty cell) unique to their row, column and box (3 x 3). It also ensures that all numbers 
+ * in the completed grid are correct. The feautre is launched when the user provides input to main, main redirects input to 
+ * validator to check. Incase of any error, validation returns 0 so main can print out error to user.
+ * The validator also recognizes when the board is complete so it redirects to main to display game end to user.
+ * AUTHOR: Khuban Fatima
+ * DATE: December 2026
+ * VERSION: 1.0.0
+ */
 
-extern char *HELP_VALIDATION="\nValidation\n--------------------\nThis feature of the Suji Sudoku game checks the given numbers for validity such as being single-digit whole numbers (1-9, with 0 indicating an empty cell) unique to their row, column and box (3 x 3).\nIt also ensures that all numbers in the completed grid are correct\nThe feautre is launched when the user provides input to main, main redirects input to validator to check. Incase of any error, validation returns 0 so main can print out error to user.\n The validator also recognizes when the board is complete so it redirects to main to display game end to user"; 
+#include "validation.h"
 
 /* Checks that num is between 0 and 9 */
 int is_valid_number(int num) 
@@ -79,45 +88,49 @@ int check_box(int board[9][9], int start_r, int start_c)
 }
 
 /* Checks if placing num at row r, col c follows the rules */
-int is_valid_move(int board[9][9], int r, int c, int num) 
+int is_valid_move(int board[9][9], const int solution[9][9], int r, int c, int num)
 {
     int box_r, box_c;
-    if (r < 0 || r >= 9 || c < 0 || c >= 9) 
+    if (!board || !solution || r < 0 || r >= 9 || c < 0 || c >= 9) //checks entry against preloaded solution
     {
         return 0;
     }
-    if (!is_valid_number(num)) 
+    if (!is_valid_number(num))
     {
         return 0;
     }
-    if (num == 0) 
+    if (num == 0)
     {
         return 1;
     }
-    /* Check if num already appears in row r */
-    for (int col = 0; col < 9; col++) 
+    if (solution[r][c] != num)
     {
-        if (col != c && board[r][col] == num) 
-        {
-            return 0;
-        }
+        return 0;
     }
     /* Check if num already appears in col c */
-    for (int row = 0; row < 9; row++) 
+    for (int col = 0; col < 9; col++)
     {
-        if (row != r && board[row][c] == num) 
+        if (col != c && board[r][col] == num)
         {
             return 0;
         }
     }
-    /* Check if num already appears in the 3x3 box */
+    /* Check if num already appears in row r */
+    for (int row = 0; row < 9; row++)
+    {
+        if (row != r && board[row][c] == num)
+        {
+            return 0;
+        }
+    }
     box_r = (r / 3) * 3;
     box_c = (c / 3) * 3;
-    for (int row = box_r; row < box_r + 3; row++) 
+    /* Check if num already appears in the 3x3 box */
+    for (int row = box_r; row < box_r + 3; row++)
     {
-        for (int col = box_c; col < box_c + 3; col++) 
+        for (int col = box_c; col < box_c + 3; col++)
         {
-            if (!(row == r && col == c) && board[row][col] == num) 
+            if (!(row == r && col == c) && board[row][col] == num)
             {
                 return 0;
             }

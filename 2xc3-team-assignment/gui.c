@@ -241,10 +241,11 @@ static void draw_game(SDL_Renderer *r, TTF_Font *font,
              elapsed_seconds / 60, elapsed_seconds % 60);
     draw_text(r, font, info, GRID_X, 100, GRID_SIZE, TEXT);
 
-    char hearts[40] = "Lives: ";
+    char hearts[64] = "Lives: ";
     for (int i = 0; i < 5; i++) {
-        strcat(hearts, i < lives ? "<3 " : "x  ");
+        strcat(hearts, i < lives ? "\xE2\x99\xA5 " : "x  ");
     }
+    draw_text(r, font, hearts, BUTTON_X, 100, BUTTON_WIDTH, HEART);
     draw_text(r, font, hearts, BUTTON_X, 100, BUTTON_WIDTH, HEART);
 
     draw_board(r, font, hooks, context,
