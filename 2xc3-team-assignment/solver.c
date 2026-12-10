@@ -2,7 +2,7 @@
  *
  * Solver module of Suji Sudoku. Solves Sudoku puzzles with a
  * backtracking algorithm and provides the hint feature used by
- * the GUI. Boards are 9x9 int arrays: 1-9 for filled cells and
+ * the GUI. Boards are 9*9 int arrays: 1-9 for filled cells and
  * 0 for empty cells.
  *
  * AUTHOR: Sadia Nawshin

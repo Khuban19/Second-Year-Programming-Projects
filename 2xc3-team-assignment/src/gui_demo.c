@@ -1,6 +1,16 @@
+/* gui_demo.c
+ * Demo of the graphical interface for Suji Sudoku, the team's
+ * Sudoku game.
+ *
+ * AUTHOR: Sadia Nawshin, Yasmini Elshafei, Khuban Fatima , Shahd Safi 
+ * DATE: December 10, 2026
+ * VERSION: 1.0.0
+ */
+
 #include "gui.h"
 #include <string.h>
 #include "solver.h"
+#include <stdio.h>
 
 static const int original_board[9][9] = {
     {5,3,0,0,7,0,0,0,0},
@@ -100,9 +110,7 @@ static int gui_get_hint(void *context, int *row, int *col, int *value)
     if (row == NULL || col == NULL || value == NULL)
         return 0;
 
-    int copy[9][9];
-    memcpy(copy, board, sizeof(copy));
-    return get_hint(copy, row, col, value);
+    return get_hint_from_original(original_board, board, row, col, value);
 }
 
 
@@ -151,8 +159,24 @@ static int new_game(void *context, SudokuDifficulty difficulty)
     return reset(context);
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
+        if (argc > 1) {
+        if (strcmp(argv[1], "--help") == 0) {
+            printf("Usage: suji [--help]\n\n");
+            printf("Suji Sudoku: a Sudoku game with three difficulty levels,\n");
+            printf("hints and a puzzle solver.\n\n");
+            printf("Options:\n");
+            printf("  --help    Show this help message and exit\n\n");
+            print_solver_help();
+            return 0;
+        }
+
+        fprintf(stderr, "suji: unknown option '%s'\nTry 'suji --help'.\n",
+                argv[1]);
+        return 1;
+    }
+
     memcpy(board, original_board, sizeof(board));
 
     SudokuGUIHooks hooks = {
