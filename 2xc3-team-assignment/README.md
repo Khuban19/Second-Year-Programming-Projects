@@ -21,7 +21,7 @@ The players fill in the empty boxes with numbers from 0-9 and try to complete th
 ## Usage & Help
 ### Usage String
 ```
-./suji_sudoku [--help [solver|board|validation|va|gui]]
+./suji_sudoku [--help [solver|board|validation|gui]]
 ```
 ### Help Information
 - ./suji_sudoku --help — Displays the usage string and lists the available component help topics (solver, board, validation, va, gui).
