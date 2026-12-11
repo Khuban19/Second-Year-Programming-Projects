@@ -1,3 +1,12 @@
+/* gui_demo.c
+ * Demo of the graphical interface for Suji Sudoku, the team's
+ * Sudoku game.
+ *
+ * AUTHOR: Sadia Nawshin, Yasmini Elshafei, Khuban Fatima , Shahd Safi 
+ * DATE: December 10, 2026
+ * VERSION: 1.0.0
+ */
+
 #include "gui.h"
 #include <string.h>
 #include "solver.h"
