@@ -40,7 +40,6 @@ make suji_sudoku
 ./suji_sudoku --help solver
 ./suji_sudoku --help board
 ./suji_sudoku --help validation
-./suji_sudoku --help va
 ./suji_sudoku --help gui
 ```
 - The players fill in the empty boxes with numbers from 0-9 and try to complete the puzzle. The game has features to let players check their answers, get hints, and it also solves the puzzle once prompted by the user.
