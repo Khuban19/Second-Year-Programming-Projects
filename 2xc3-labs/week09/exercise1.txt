@@ -36,4 +36,9 @@ Fast-forward
  file3.txt | 0
  2 files changed, 1 insertion(+)
  create mode 100644 file3.txt
+--------- Step 5 -----------------------------------
+log:
+<paste git log output after deleting local and remote leading_edge branches>
 
+branch:
+<paste git branch output after deleting local and remote leading_edge branches>
