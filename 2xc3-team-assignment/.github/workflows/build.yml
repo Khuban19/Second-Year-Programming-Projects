@@ -20,7 +20,7 @@ jobs:
         run: ./suji
 
       - name: Show coverage
-        run: gcov suji-board.gcda suji-solver.gcda suji-validation.gcd
+        run: gcov suji-test.gcda suji-board.gcda suji-solver.gcda suji-validation.gcda
 
       - name: Upload binary
         uses: actions/upload-artifact@v5
