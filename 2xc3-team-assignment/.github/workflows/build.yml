@@ -22,8 +22,14 @@ jobs:
       - name: Show coverage
         run: gcov suji-test.gcda suji-board.gcda suji-solver.gcda suji-validation.gcda
 
+      - name: Install SDL2 dependencies
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev libsdl2-ttf-dev
+
+      - name: Build Suji Sudoku
+        run: make suji_sudoku
+
       - name: Upload binary
         uses: actions/upload-artifact@v5
         with:
           name: Suji Sudoku
-          path: ./suji
+          path: ./suji_sudoku
