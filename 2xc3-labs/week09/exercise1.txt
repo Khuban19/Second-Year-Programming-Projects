@@ -1,0 +1,39 @@
+----------------Step 1------------------------------
+3597319 (HEAD -> main, origin/main) second
+f21df5e first
+
+--------------- Step 2------------------------------
+log:
+* 3597319 (HEAD -> leading_edge, origin/main, main) second
+* f21df5e first
+branch: 
+  leading_edge
+* main
+
+---------  Step 3-----------------------------------
+log
+* 8c9be64 (HEAD -> leading_edge, origin/leading_edge) another line to second
+* 0aa8eea third
+* 3597319 (origin/main, main) second
+* f21df5e first
+branch
+* leading_edge 8c9be64 [origin/leading_edge] another line to second
+  main         3597319 [origin/main] second
+---------Step4----------------------------------------
+It is possible to automatically merge leading edge back into main becuase main was never changed, and so the leading edge is merge compatible with main. This is called Fast Forwarding
+branch:
+  leading_edge 8c9be64 [origin/leading_edge] another line to second
+* main         3597319 [origin/main] second
+* 8c9be64 (origin/leading_edge, leading_edge) another line to second
+* 0aa8eea third
+* 3597319 (HEAD -> main, origin/main) second
+* f21df5e first
+
+merge:
+Updating 3597319..8c9be64
+Fast-forward
+ file2.txt | 1 +
+ file3.txt | 0
+ 2 files changed, 1 insertion(+)
+ create mode 100644 file3.txt
+
