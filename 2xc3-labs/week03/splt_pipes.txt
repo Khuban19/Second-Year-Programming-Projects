@@ -1,0 +1,25 @@
+# This document contains some commands given to linux/wsl command prompt to execute splt.c with all txt files in gutenberg/english direcotry from the 2XC3-data repository. It creates a lexicon and modifies it according to the questions given.
+#
+# Made by Khuban Fatima, 400651458, fatimk9, SFWRENG 2XC3 Course, Lab Week 3 
+
+# Q1. Output a lexicon containing all unique 'words' from the set of text files in
+the gutenberg/english directory in the 2XC3-data repo. The words should
+appear one per line.
+Answer:     cat ~/2XC3-data/gutenberg/english/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u
+
+# Q2. Modify the above to report how many unique words were found.
+Answer:     cat ~/2XC3-data/gutenberg/english/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u | wc -l
+
+# Q3. Modify the above to also write the lexicon to a file called lexicon.txt
+Answer:     cat ~/2XC3-data/gutenberg/english/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u | tee lexicon.txt
+
+# Q4. Modify the first command you created so that it displays the first word in the
+lexicon
+Answer:     cat ~/2XC3-data/gutenberg/english/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u | head -n 1
+
+# Q5. Modify it again to display only the last word
+Answer:     cat ~/2XC3-data/gutenberg/english/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u | tail -n 1
+
+# Q6. Modify the first command you created so that it displays only the 9998th
+entry in the lexicon
+Answer:     cat ~/2XC3-data/gutenberg/english/*.txt | ~/sfwreng-2xc3-labs-khuban19/week03/splt | sort -u | sed -n '9998p'

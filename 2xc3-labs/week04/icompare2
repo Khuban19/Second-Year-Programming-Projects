@@ -1,0 +1,33 @@
+#!/bin/bash
+# This program checks both arguments with a regex before comparing them to make sure they are valid integers of 1 to 9 digits 
+#in length (a comfortable range for a 32-bit machine). An integer is allowed to start with a + or – sign, 
+# but it doesn’t have to. An integer should not have any leading zeros (i.e., 023 and -005 are not allowed, but 0 is allowed). 
+#All other characters are not allowed. If a token passes the test, it can be converted to an integer and compared. If not,
+# icompare should exit with an error message to stderr and return a code of 2 to the shell.
+#
+# Made by Khuban Fatima, fatimk9, 400651458, for Lab Week 03, of SFWRENG 2XC3. 
+#
+
+if [[ $# -ne 2 ]]; #need 2 numbers
+then
+    echo "Error: provide exactly two integers" >&2 #redirects to stderr
+    exit 2 #exit failure
+fi
+
+pattern='^[+-]?(0|[1-9][0-9]{0,8})$'   # (+) or (-) sign then either 0, or a nonzero digit then up to eight more digits. Anchors mean entire argument must match.
+##Numbers formatting
+if [[ ! "$1" =~ $pattern || ! "$2" =~ $pattern ]];  # =~ compares both arguments with pattern.
+then
+    echo "Error: arguments must be integers of 1-9 digits, with no leading zeros" >&2 #redirects to stderr
+    exit 2 #exit failure
+fi
+##Comparision of numbers
+if [[ "$1" -lt "$2" ]]; # -lt = less than
+then
+    echo "$1 is less than $2"
+else if [[ "$1" -gt "$2" ]]; # -gt = greater than
+then
+    echo "$1 is greater than $2"
+else
+    echo "$1 is equal to $2"
+fi

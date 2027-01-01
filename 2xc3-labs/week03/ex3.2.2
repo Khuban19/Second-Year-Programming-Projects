@@ -1,0 +1,35 @@
+#
+# Questions and Answers regarding bash
+# Made by Khuban Fatima, fatimk9, 400651458, for Lab Week 03 of SFWRENG 2XC3
+
+Q: Answer the following questions:
+
+a. What does the script below do? Write a command that uses it to execute the ls -l command.
+Assume the script is in an executable file called di. (You can implement the script yourself to
+make sure your command is correct.)
+#!/bin/bash
+$1
+
+Answer: The script runs the first argument given to the executable di. Since $1 is
+expanded without quotes, a value containing spaces can be split into command
+words. To run ls -l, use: 
+./di 'ls -l'
+
+b. What does the sequence of commands below send to stdout? Record your initial guess, then
+run the commands at the command line and record the answer you get. Make sure you can
+explain any discrepancies between your prediction and the actual output.
+A=a
+B=1
+C="$A${B}C"
+D=$B*10
+echo "$A $B $C $D"
+
+
+Answer:
+My initial guess was:
+a 1 a1C 10
+as I forgot that the arguments given are taken as strings.
+The output is:
+a 1 a1C 1*10
+because A contains the string a, B contains the string 1. C joins A, B, and C, so it becomes a1C while D is string substitution so it becomes 1*10.
+Since B is a string so it can't be evaluated like integers and floats.

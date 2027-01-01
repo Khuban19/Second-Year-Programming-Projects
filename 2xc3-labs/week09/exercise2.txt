@@ -1,0 +1,32 @@
+---------------- Step 3 ------------------------------
+branch:
+<paste git branch or git branch -vv output after creating local branches for all remote branches>
+
+log:
+<paste git log --all --graph --oneline output>
+
+---------------- Step 4 ------------------------------
+Merge plan and automatic merge predictions:
+- Why git branch initially showed only one local branch: <explain that clone checks out one local branch while remote branches remain under origin/* until checked out locally>
+- Planned merge order: <state the order in which you plan to merge the three branches into main>
+- Branch 1 merge prediction: <predict automatic merge vs. conflict and explain why based on commits and touched files/lines>
+- Branch 2 merge prediction: <predict automatic merge vs. conflict and explain why based on commits and touched files/lines>
+- Branch 3 merge prediction: <predict automatic merge vs. conflict and explain why based on commits and touched files/lines>
+
+---------------- Step 5 ------------------------------
+log:
+<paste git log --all --graph --oneline output after completing merges and conflict resolution commits>
+
+---------------- Step 6 ------------------------------
+Prediction review:
+<state whether your Step 4 predictions were accurate and explain any differences between expected and actual merge behavior>
+
+---------------- Step 7 ------------------------------
+<paste final contents of list.txt>
+
+---------------- Step 8 ------------------------------
+branch:
+<paste final git branch output>
+
+log:
+<paste final git log --all --graph --oneline output>

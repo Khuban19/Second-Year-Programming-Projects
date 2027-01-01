@@ -1,0 +1,123 @@
+# Questions regarding grep -P in bash
+# Made by Khuban Fatima, 400651458, fatimk9, SFWRENG 2XC3 Course, Lab Week 3 
+
+# Q1. List 3 matching and 3 non-matching strings for the following PCRE regular expressions.
+    REGEX 
+    ^re*ge+x 
+    [^regex]
+    (reg){0,2}ex 
+    re?g?e?x 
+    ^(reg|REG)(ex)\2\1$
+
+Answers:
+
+Regex: ^re*ge+x
+# ^ anchors the match at the start; e* allows zero or more e's; e+ requires at least one e.
+Matches:
+rgex
+regex
+reegeeeex
+Does not match:
+agx
+regx
+regexa
+
+Regex: [^regex]
+# A character class beginning with ^ matches one character not in the listed set.
+Matching examples:
+a
+1
+s
+Non-matching examples:
+r
+e
+g
+
+Regex: (reg){0,2}ex
+# (reg){0,2} allows the group "reg" 0, 1, or 2 times before "ex".
+Matches:
+ex
+regex
+regregex
+Does not match:
+rex
+regexx
+regregregex
+
+Regex: re?g?e?x
+# Each ? makes the preceding character optional; x is required.
+Matches:
+rx
+rex
+regex
+Does not match:
+ex
+rgeex
+reg
+
+Regex: ^(reg|REG)(ex)\\2\\1$
+# ^ and $ anchor the whole string. Groups 1 and 2 are reused by backreferences \\1 and \\2.
+Matches:
+regexexreg
+REGexexREG
+Does not match:
+regex
+REGexexregx
+regEXexreg
+
+#Q2. Which strings do the regex below match? List only those that match in your answer
+
+Regex: a(ab)*a
+# Starts and ends with a, with zero or more copies of "ab" in between.
+aaba
+aabababa
+
+Regex: ab+c
+# Matches a, one or more b characters, then c.
+abc
+
+Regex: a.[bc]+
+# Matches a, any one character, then one or more b or c characters.
+abc
+abbbbbbbb
+azc
+abcbcbcbc
+asccbbbbcbcccc
+
+Regex: abc|xyz
+# Alternation: matches either "abc" or "xyz"; no anchors are specified.
+abc
+xyz
+abc|xyz
+
+Regex: [a-z]+[\\.\\?!]
+# One or more lowercase letters followed by a period, question mark, or exclamation mark.
+Battle!
+swamping.
+jump up.
+undulate?
+is.?
+
+Regex: [a-zA-Z]*[^,]=
+# Zero or more letters, then a non-comma character, then an equals sign.
+Putt=
+Brittle =
+Other.=
+
+Regex: [a-z][\\.\\?!]\\s+[A-Z]
+# Lowercase letter, punctuation, whitespace, then uppercase letter.
+g. H
+i? J
+
+Regex: <[^>]+>
+# Matches <, one or more characters other than >, and then >.
+<an xml tag>
+<opentag>
+<closetag>
+</closetag>
+<with attribute=”77”>
+
+Regex: (very )+(important )?(tall|well-dressed) person
+# Requires one or more "very ", optionally "important ", then either adjective and " person".
+very very well-dressed person
+

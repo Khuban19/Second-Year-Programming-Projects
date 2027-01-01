@@ -1,0 +1,11 @@
+Question: reflect on the use of pointers vs indices. In C you can treat an array as an indexed data structure and process it
+with the [] operator, or you can treat it as a pointer into memory and process it with the * operator and pointer arithmetic. 
+What is one advantage you can see to processing using pointer arithmetic. What is one disadvantage?
+Which style of coding do you prefer and why?
+
+Answer:
+I prefer using the indices because I am more comfortable using them, they are easier to understand than pointers. 
+Pointers have a lot of advantages, like being able to access and modify memory while indices are fixed. 
+One advantage of using Pointer arithmetic is that it is more efficient, since the pointer moves from one memory address to another, whereas using indices, 
+the next index always has to recalculate the offset distance from the initial or starting index upon each iteration. 
+The disadvantage is that memory could be corrupted or have errors, since the user can easily accress and modify memory using pointers.

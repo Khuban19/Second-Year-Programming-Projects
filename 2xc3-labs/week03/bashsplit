@@ -1,0 +1,18 @@
+#!/bin/bash
+# 
+#Program made by Khuban Fatima, 400651458, fatimk9 for Lab Week 03 of SFWRENG 2XC3 Course. This program is used to read input from a file and print the output one word per line.
+#
+
+if [[ $# -ne 0 ]] # should have no arguments
+then
+    echo "Usage: bashsplit (reads words from standard input)" >&2 #error statement
+    exit 1 #return exit failure, arguments given
+fi
+
+while (read line)
+do
+    for word in $line
+    do
+        echo "$word"
+    done
+done

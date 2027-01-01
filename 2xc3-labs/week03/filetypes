@@ -1,0 +1,23 @@
+#!/bin/bash
+# Program made by Khuban Fatima, 400651458, fatimk9 for Lab Week 03 of SFWRENG 2XC3 Course. 
+#This program is used to report whether each argument passed is a file, a directory, or unknown (i.e., not a file or directory).
+#if no arguments are received, it should exit with code 1 and send a usage string or error message to stderr.
+
+if [[ $# -eq 0 ]] # no argument given 
+then
+    echo "Usage: filetypes path1 [path2 ...]" >&2 #redirect to stderr
+    exit 1 #return exit_failure
+fi
+
+for item in "$@" #@ is a list of all CL arguments.
+do
+    if [[ -d "$item" ]] #-d = directory
+    then
+        echo "directory: $item"
+    elif [[ -f "$item" ]] #-f = file
+    then
+        echo "file: $item"
+    else
+        echo "unknown: $item"
+    fi
+done

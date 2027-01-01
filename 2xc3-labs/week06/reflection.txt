@@ -1,0 +1,15 @@
+Reflection
+Question: Reflect on the use of & to create side-effects. A function has a side effect if it does anything other than compute a return value 
+from its inputs. In imperative programming languages like C, the most common kinds of side effects are reading from or writing to non-local or 
+global variables, reading from stdin, and writing to stdout. Some programming languages aim to minimize or eliminate side effects so that the 
+same function call always does exactly the same thing, regardless of the context in which it is called. The & operator in C allows an unusual 
+type of side effect in which variables inside a function are linked to variables from another function. What do you think of that? 
+What are the advantages and disadvantages of this kind of side-effect?
+
+
+Answer:
+Using the & which denotes the memory address of pointer, allows the function to accept pointers and directly modify the pointer reference or local variable.
+The & allows functions to return multiple results, is more effective and safer to modify.
+However, it can cause errors if two pointers inside a function end up pointing to the same memory address and one pointer is modified. It can also cause segmentation faults if a NULL or uninitialized address is dereferenced. 
+It also makes testing and debugging harder, since functions with side effects depend on external state rather than just input arguments.
+I think that it is a useful side-effect, provided it is used in limited capacity.
