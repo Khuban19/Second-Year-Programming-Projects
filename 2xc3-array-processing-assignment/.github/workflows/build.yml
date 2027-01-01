@@ -1,0 +1,26 @@
+name: Array Processing CI Pipeline
+
+on: [push]
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Build executable
+        run: make arrows
+
+      - name: Run arrows on large.txt
+        run: ./arrows large.txt > solved.txt
+
+      - name: Upload executable and solved.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: arrows-executable-and-solved
+          path: |
+            ./arrows
+            solved.txt
