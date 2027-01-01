@@ -1,0 +1,47 @@
+
+name: C Basics CI Pipeline
+
+on: [push]
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Build executable
+        run: make ic
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ic-executable
+          path: ./ic
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Build testing executable
+        run: make ictest
+
+      - name: Run tests and coverage
+        # env:
+        #  GCOV_PREFIX: .
+        #  GCOV_PREFIX_STRIP: 99
+        run: ./test_script > test_results.txt; gcov ictest-ic.c ictest-arguments.c ictest-is_good.c ictest-is_palindrome.c
+
+      - name: Upload test reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-and-coverage-reports
+          path: |
+            test_results.txt
+            *.gcov

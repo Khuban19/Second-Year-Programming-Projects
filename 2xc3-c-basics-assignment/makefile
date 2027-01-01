@@ -1,0 +1,6 @@
+ic: ic.c arguments.c is_good.c is_palindrome.c
+	gcc ic.c arguments.c is_good.c is_palindrome.c -o ic
+
+ictest: ic.c arguments.c is_good.c is_palindrome.c
+	gcc --coverage ic.c arguments.c is_good.c is_palindrome.c -o ictest
+
