@@ -1,0 +1,173 @@
+#!/bin/bash
+#
+# Used a simple framework for testing the tn scripts made by Dr. Sam Scott, McMaster University, 2024
+#
+# Returns the number of failed test cases.
+#
+# Format of a test:
+#     test 'command' expected_return_value 'stdin text' 'expected stdout' 'expected stderr'
+#
+# Some example test cases are given. You should add more test cases.
+#
+# 
+
+
+# GLOBALS: tc = test case number, fails = number of failed cases
+declare -i tc=0
+declare -i fails=0
+
+############################################
+# Run a single test. Runs a given command 3 times
+# to check the return value, stdout, and stderr
+#
+# GLOBALS: tc, fails
+# PARAMS: $1 = command
+#         $2 = expected return value
+#         $3 = standard input text to send
+#         $4 = expected stdout
+#         $5 = expected stderr
+# RETURNS: 0 = success, 1 = bad return, 
+#          2 = bad stdout, 3 = bad stderr
+############################################
+test() {
+    tc=tc+1
+
+    local COMMAND=$1
+    local RETURN=$2
+	local STDIN=$3
+    local STDOUT=$4
+    local STDERR=$5
+
+    # CHECK RETURN VALUE
+    $COMMAND <<< "$STDIN" >/dev/null 2>/dev/null
+    local A_RETURN=$?
+
+    if [[ "$A_RETURN" != "$RETURN" ]]; then
+        echo "Test $tc Failed"
+        echo "   $COMMAND"
+        echo "   Expected Return: $RETURN"
+        echo "   Actual Return: $A_RETURN"
+        fails=$fails+1
+        return 1
+    fi
+
+    # CHECK STDOUT
+    local A_STDOUT=$($COMMAND <<< "$STDIN" 2>/dev/null)
+
+    if [[ "$STDOUT" != "$A_STDOUT" ]]; then
+        echo "Test $tc Failed"
+        echo "   $COMMAND"
+        echo "   Expected STDOUT: $STDOUT"
+        echo "   Actual STDOUT: $A_STDOUT"
+        fails=$fails+1
+        return 2
+    fi
+    
+    # CHECK STDERR
+    local A_STDERR=$($COMMAND <<< "$STDIN" 2>&1 >/dev/null)
+
+    if [[ "$STDERR" != "$A_STDERR" ]]; then
+        echo "Test $tc Failed"
+        echo "   $COMMAND"
+        echo "   Expected STDERR: $STDERR"
+        echo "   Actual STDERR: $A_STDERR"
+        fails=$fails+1
+        return 3
+    fi
+    
+    # SUCCESS
+    echo "Test $tc Passed"
+    return 0
+}
+
+##########################################
+# MY TEST CASES
+##########################################
+##### success cases ########
+# simple success
+test './tn 1987 m' 0 "Pat Cash" "Men's Tennis 1987
+===================
+Pat Cash
+ 46 wins, 17 losses" ''
+
+ 
+test './tn -t 1987 m' 0 '' "Men's Tennis 1987
+===================
+Stefan Edberg
+ 76 wins, 12 losses
+Ivan Lendl
+ 75 wins, 7 losses
+Miloslav Mecir
+ 74 wins, 20 losses
+Mats Wilander
+ 70 wins, 18 losses
+Emilio Sanchez
+ 60 wins, 26 losses
+Brad Gilbert
+ 58 wins, 24 losses
+Boris Becker
+ 53 wins, 16 losses
+Jimmy Connors
+ 52 wins, 19 losses
+Andres Gomez
+ 51 wins, 19 losses
+Pat Cash
+ 46 wins, 17 losses" ''
+
+
+# multi line input
+test './tn M' 0 'Jakub Mensik
+Mikhail Kukushkin
+Sam Scott' "Men's Tennis 2025
+===================
+Jakub Mensik
+    34 wins, 21 losses
+Mikhail Kukushkin
+    0 wins, 2 losses
+Sam Scott
+    0 wins, 0 losses" ''
+
+##### error cases #######
+
+test 'tn -t 1999 m w' 1 '' '' "Too many parameters
+Usage: tn [<-t>] [<year>] [<men's or women's: m|M|w|W>]"
+
+test './tn -t 2067 m Watson' 1 '' '' "Too many arguments
+Usage:  tn [<-t>] [<year>] [<men's or women's: m|M|w|W>]"
+
+test './tn -t 1985 female' 2 '' '' "Bad third parameter: female
+Usage:  tn [<-t>] [<year>] [<men's or women's: m|M|w|W>]"
+
+test './tn -t 1965 54' 2 '' '' "Bad third parameter: 54
+Usage:  tn [<-t>] [<year>] [<men's or women's: m|M|w|W>]"
+
+test './tn' 3 'Khuban_32' "Women's Tennis 2025
+===================
+" 'Badly formatted name: Khuban_32'
+
+test './tn' 3 'Michael
+David_Saedray' "Women's Tennis 2025
+===================
+Michael
+        0 wins, 0 losses" "Badly formatted name: David_Saedray"
+
+test './tn -t 1965' 4 '' '' "No women's tennis data for 1965"
+
+test '/tn m' 3 'Carlos
+Carlos Alcaraz
+Carlos-Alcaraz
+Carlos_Alcaraz' "Men's Tennis 2025
+===================
+Carlos
+        0 wins, 0 losses
+Carlos Alcaraz
+        71 wins, 9 losses
+Carlos-Alcaraz
+        0 wins, 0 losses" "Badly formatted name: Carlos_Alcaraz"
+
+test './tn 2067' 4 'Marco Osmani' "Women's Tennis 2067
+===================" "No women's tennis data for 2067"
+
+
+# return code
+exit $fails
