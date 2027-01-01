@@ -1,4 +1,4 @@
-# Second-Year-Programming-Projects
+
 # Second-Year Programming Projects (SFWRENG 2XC3)
 
 An archive of coursework, assignments, labs, and team projects completed for **Software Engineering 2XC3** (Computer Systems & Low-Level Programming). Each directory preserves the full Git commit history, release tags, and exported GitHub metadata (`_github_metadata/`) from its original repository.
